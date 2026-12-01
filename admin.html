@@ -1255,13 +1255,41 @@ function rvAvHtml(x) {
   return '<img src="' + u + '" style="width:36px;height:36px;border-radius:50%;object-fit:cover;display:block">';
 }
 
+/** 审核一条评价：1 通过公开 / 2 拒绝 / 0 打回待审 */
+async function auditRv(id, st) {
+  if (st === 2 && !confirm('拒绝后这条评价不会显示给任何人。确定吗？')) return;
+  const d = await call('reviewAudit', { id: id, st: st });
+  if (d.ok) {
+    toast(st === 1 ? '已通过，评价公开' : (st === 2 ? '已拒绝' : '已下架，回到待审'));
+    loadReviews();
+  } else {
+    toast(d.msg || '操作失败');
+  }
+}
+
 async function loadReviews() {
   const d = await call('reviewAdminList');
   if (!d.ok) { $('p11').innerHTML = '<div class="card"><div class="empty">' + esc(d.msg || '加载失败') + '</div></div>'; return; }
   RV_LIST = d.list || [];
 
-  const rows = RV_LIST.map((x) =>
-    '<tr>' +
+  const ST_TXT = { 0: '待审核', 1: '已公开', 2: '已拒绝' };
+  const ST_CLS = { 0: 't-wait', 1: 't-ok', 2: 't-off' };
+
+  const rows = RV_LIST.map((x) => {
+    const st = (x.st != null) ? Number(x.st) : 1;
+    /* 按钮跟着状态走：待审给「通过/拒绝」，已公开给「下架」，已拒绝给「通过」 */
+    let acts = '';
+    if (st === 0) {
+      acts = '<button class="btn sm" onclick="auditRv(\'' + x.id + '\',1)">通过</button>' +
+             '<button class="btn sm sec" style="margin-left:6px" onclick="auditRv(\'' + x.id + '\',2)">拒绝</button>';
+    } else if (st === 1) {
+      acts = '<button class="btn sm sec" onclick="auditRv(\'' + x.id + '\',0)">下架</button>';
+    } else {
+      acts = '<button class="btn sm" onclick="auditRv(\'' + x.id + '\',1)">通过</button>';
+    }
+    acts += '<button class="btn sm sec" style="margin-left:6px" onclick="delReview(\'' + x.id + '\')">删除</button>';
+
+    return '<tr>' +
       '<td>' + rvAvHtml(x) + '</td>' +
       '<td>' + esc(x.name || '-') +
         (x.user ? '<br><span style="font-size:11px;color:var(--txt3)">账号 ' + esc(x.user) + '</span>' : '') +
@@ -1277,8 +1305,10 @@ async function loadReviews() {
           : '<span style="color:var(--txt3)">-</span>') +
       '</td>' +
       '<td style="font-size:12px;color:var(--txt2)">' + rvTime(x.at) + '</td>' +
-      '<td><button class="btn sm sec" onclick="delReview(\'' + x.id + '\')">删除</button></td>' +
-    '</tr>').join('');
+      '<td><span class="tag ' + (ST_CLS[st] || 't-off') + '">' + (ST_TXT[st] || '?') + '</span></td>' +
+      '<td style="white-space:nowrap">' + acts + '</td>' +
+    '</tr>';
+  }).join('');
 
   $('p11').innerHTML =
 
@@ -1332,7 +1362,7 @@ async function loadReviews() {
 
     '<div class="card"><h3>评价列表（' + RV_LIST.length + '）</h3>' +
       (RV_LIST.length
-        ? '<table><thead><tr><th>头像</th><th>名字</th><th>星级</th><th>内容</th><th>订单号</th><th>图片</th><th>时间</th><th>操作</th></tr></thead><tbody>' +
+        ? '<table><thead><tr><th>头像</th><th>名字</th><th>星级</th><th>内容</th><th>订单号</th><th>图片</th><th>时间</th><th>状态</th><th>操作</th></tr></thead><tbody>' +
           rows + '</tbody></table>'
         : '<div class="empty">还没有评价</div>') +
     '</div>';
