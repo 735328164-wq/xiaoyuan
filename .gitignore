@@ -4,3 +4,5 @@ node_modules
 *.log
 .env
 .env.local
+# 上传脚本的本地临时文件
+*.tmp
