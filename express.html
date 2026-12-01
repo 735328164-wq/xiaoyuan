@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="description" content="校园快递代拿 · 1-2元/件，送到宿舍楼下">
+<title>快递代拿 · 校园配送</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<style>
+:root{--bg:#0f1115;--card:#1a1e26;--card2:#20252f;--line:#2a2f3a;--dim:#8b93a7;--txt:#e8ecf3;
+--free:#22c55e;--warn:#f59e0b;--blue:#3b82f6;--purple:#8b5cf6;--cyan:#06b6d4;--red:#ef4444}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+padding:12px 12px 44px;max-width:560px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+.nav{display:flex;gap:8px;margin-bottom:14px}
+.nav a,.nav span{flex:1;text-align:center;padding:9px;border-radius:10px;font-size:13px;
+background:var(--card);border:1px solid var(--line);color:var(--dim)}
+.nav .on{background:#0d3320;border-color:#1f4d33;color:#9fe3b8}
+h1{font-size:20px;margin:0 0 4px}
+.slogan{color:var(--dim);font-size:13px;margin-bottom:12px;line-height:1.6}
+.pricebar{display:flex;gap:8px;margin-bottom:14px}
+.pricebar div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pricebar b{display:block;font-size:17px;color:var(--free)}
+.pricebar small{color:var(--dim);font-size:11px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);
+border-radius:12px;padding:5px}
+.tabs button{flex:1;background:transparent;border:none;color:var(--dim);padding:9px;border-radius:9px;font-size:14px}
+.tabs button.on{background:#252b36;color:var(--txt);font-weight:600}
+label{display:block;font-size:12px;color:var(--dim);margin:12px 0 6px}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:12px;font-size:15px;color:var(--txt);outline:none;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--free)}
+textarea{resize:vertical;min-height:64px;line-height:1.6}
+.hint{font-size:11px;color:#5b6478;margin-top:5px}
+
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}
+.itemHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.itemHead b{font-size:14px}
+.itemHead .del{background:transparent;border:none;color:#f87171;font-size:12px;padding:4px 6px}
+.stGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.stCard{display:flex;align-items:center;gap:7px;background:var(--card2);border:1px solid var(--line);
+border-radius:11px;padding:9px 10px;font-size:12.5px;color:var(--dim);line-height:1.25}
+.stCard .ico{font-size:16px;flex:0 0 auto}
+.stCard.on{border-color:var(--free);background:#0d3320;color:#c9f5d9;box-shadow:0 0 0 1px var(--free) inset}
+.rowline{display:flex;gap:8px;align-items:center;margin-top:8px}
+.rowline .code{flex:1}
+.qty{display:flex;align-items:center;flex:0 0 auto;background:var(--card2);
+border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{width:36px;height:40px;background:transparent;border:none;color:var(--txt);font-size:18px}
+.qty input{width:42px;border:none;background:transparent;text-align:center;padding:0;font-size:15px}
+.kind{display:flex;gap:6px;margin-top:9px}
+.kind button{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:9px;
+padding:8px;font-size:12.5px;color:var(--dim)}
+.kind button.on{background:#3a2c0a;border-color:var(--warn);color:#f5c46b}
+.addBtn{width:100%;background:var(--card);border:1px dashed #3a4150;border-radius:12px;
+padding:13px;color:var(--free);font-size:14px;margin-bottom:6px}
+
+.sum{background:linear-gradient(135deg,#0d3320,#12202e);border:1px solid #1f4d33;border-radius:12px;
+padding:14px;margin:16px 0}
+.sum .row2{display:flex;justify-content:space-between;margin:5px 0;color:#9fe3b8;font-size:14px}
+.sum .row2.big{color:#f5c46b}
+.sum .total{font-size:23px;font-weight:700;color:var(--free)}
+.sum hr{border:none;border-top:1px solid #1f4d33;margin:10px 0}
+.btn{width:100%;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:600;
+background:var(--free);color:#05240f;margin-top:6px}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--txt);font-weight:400;font-size:14px;padding:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.no{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--dim)}
+.chip{font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.s0{background:#3a2c0a;color:var(--warn)}
+.s1{background:#0c2440;color:var(--blue)}
+.s2{background:#241a3d;color:var(--purple)}
+.s3{background:#08303a;color:var(--cyan)}
+.s4{background:#0d3320;color:var(--free)}
+.s5{background:#262b35;color:var(--dim)}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:var(--dim);gap:10px}
+.kv b{color:var(--txt);font-weight:500;text-align:right}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.5px}
+.steps{display:flex;margin:14px 0 6px}
+.step{flex:1;text-align:center;position:relative;font-size:10px;color:#4a5262}
+.step .dot{width:9px;height:9px;border-radius:50%;background:#2f3644;margin:0 auto 5px}
+.step.done{color:var(--free)}
+.step.done .dot{background:var(--free)}
+.step:not(:last-child):after{content:'';position:absolute;top:4px;left:60%;width:80%;height:1px;background:#2f3644}
+.step.done:not(:last-child):after{background:var(--free)}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:34px 0}
+.center{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.center h2{font-size:20px;margin:0 0 8px}
+.center p{color:var(--dim);font-size:13px;margin:0 0 20px;line-height:1.7}
+.center input{max-width:300px;text-align:center}
+.center .btn{max-width:300px}
+.stat{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.stat div{flex:1;min-width:calc(50% - 4px);background:var(--card);border:1px solid var(--line);
+border-radius:12px;padding:11px 12px}
+.stat b{display:block;font-size:19px}
+.stat small{color:var(--dim);font-size:11px}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts button{flex:0 0 auto;padding:7px 11px;font-size:12px;border-radius:8px;
+background:#252b36;border:1px solid var(--line);color:var(--txt)}
+.acts button.go{background:var(--free);color:#05240f;border-color:transparent}
+.acts button.bad{background:#3a1113;color:#f87171;border-color:#5c1a1d}
+.err{color:#f87171;font-size:13px;margin-top:10px;max-width:340px;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:#0d3320;
+border:1px solid #1f4d33;color:#9fe3b8;padding:12px 20px;border-radius:12px;font-size:14px;
+opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86%;text-align:center}
+.toast.show{opacity:1}
+.hide{display:none!important}
+
+.grp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.grpHead{display:flex;align-items:center;gap:10px;padding:13px;cursor:pointer}
+.grpHead .ico{font-size:18px}
+.grpHead .nm{flex:1;font-size:15px;font-weight:600}
+.grpHead .cnt{font-size:12px;color:var(--free)}
+.grpHead .arw{color:var(--dim);font-size:12px;transition:.2s}
+.grpHead.open .arw{transform:rotate(90deg)}
+.grpBody{border-top:1px solid var(--line);padding:4px 13px 13px}
+.gi{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px dashed #262b35;font-size:13px}
+.gi:last-child{border-bottom:none}
+.gi .cd{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--free);min-width:78px}
+.gi .who{flex:1;min-width:0}
+.gi .who b{display:block;font-size:13px;font-weight:500}
+.gi .who small{color:var(--dim);font-size:11px;font-family:ui-monospace,Menlo,monospace}
+.gi.picked{opacity:.42}
+.gi.picked .cd{color:var(--dim);text-decoration:line-through}
+.gi button{flex:0 0 auto;padding:6px 10px;font-size:11.5px;border-radius:8px;
+background:#252b36;border:1px solid var(--line);color:var(--txt)}
+.gi button.ok{background:#0d3320;border-color:#1f4d33;color:var(--free)}
+.bigTag{font-size:10px;padding:1px 6px;border-radius:999px;background:#3a2c0a;color:var(--warn);margin-left:5px}
+.filters{display:flex;gap:6px;margin-bottom:12px}
+.filters input,.filters select{padding:9px;font-size:13px}
+
+/* ---- 支付 ---- */
+.payopt{display:flex;gap:10px;margin:14px 0}
+.payopt .pc{flex:1;background:var(--card);border:2px solid var(--line);border-radius:14px;
+padding:16px 12px;text-align:center;color:var(--dim)}
+.payopt .pc .ico{font-size:26px;display:block;margin-bottom:6px}
+.payopt .pc b{font-size:14px;color:var(--txt)}
+.payopt .pc.on{border-color:var(--free);background:#0d3320;color:#9fe3b8}
+.payopt .pc.on b{color:#c9f5d9}
+.payAmount{text-align:center;margin:6px 0 2px}
+.payAmount .big{font-size:34px;font-weight:700;color:var(--free)}
+.payAmount .no{font-size:12px;color:var(--dim);margin-top:4px}
+.payNote{background:#3a2c0a;border:1px solid #5c4410;border-radius:10px;padding:10px 12px;
+font-size:12px;color:#f5c46b;margin:14px 0;line-height:1.6}
+
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:120;display:flex;
+align-items:center;justify-content:center;padding:18px}
+.modal{background:#151920;border:1px solid var(--line);border-radius:18px;width:100%;
+max-width:360px;padding:18px;text-align:center;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 4px;font-size:17px}
+.modal .mno{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--dim)}
+.modal .mamt{font-size:30px;font-weight:700;color:var(--free);margin:10px 0 4px}
+.modal .qrbox{background:#fff;border-radius:14px;padding:10px;margin:12px auto;width:100%;
+max-width:290px;box-sizing:border-box}
+.modal .qrbox img{width:100%;height:auto;display:block;image-rendering:-webkit-optimize-contrast;
+image-rendering:high-quality}
+.modal .tip{font-size:12px;color:var(--warn);margin-bottom:12px;line-height:1.6}
+.modal .btn{margin-top:8px}
+.modal .btn.line{background:transparent;border:1px solid var(--line);color:var(--dim)}
+.payTag{font-size:11px;padding:2px 8px;border-radius:999px;margin-left:6px}
+.p0{background:#262b35;color:var(--dim)}
+.p1{background:#3a2c0a;color:var(--warn)}
+.p2{background:#0d3320;color:var(--free)}
+.p3{background:#3a1113;color:#f87171}
+.p4{background:#241a3d;color:var(--purple)}
+.payRow{display:flex;gap:8px;align-items:center;padding:11px 0;border-bottom:1px dashed #262b35;font-size:13px}
+.payRow .pl{flex:1;min-width:0}
+.payRow .pl b{display:block;font-size:13px;font-weight:500}
+.payRow .pl small{color:var(--dim);font-size:11px;font-family:ui-monospace,Menlo,monospace}
+.payRow img.shot{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.payRow .acts{display:flex;gap:5px;flex-wrap:wrap;margin:0}
+.qrset{display:flex;gap:10px;margin-bottom:12px}
+.qrset .one{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.qrset .one img{width:100%;max-width:130px;border-radius:8px;background:#fff;padding:5px;display:block;margin:8px auto}
+.qrset .one small{color:var(--dim);font-size:11px;display:block;margin-bottom:6px}
+.qrset .one button{width:100%;padding:7px;font-size:12px;border-radius:8px;margin-top:6px;
+background:#252b36;border:1px solid var(--line);color:var(--txt)}
+.qrset .one button.off{background:#3a1113;border-color:#5c1a1d;color:#f87171}
+</style>
+</head>
+<body>
+
+<div id="gate" class="center hide">
+  <h2>📦 快递代拿</h2>
+  <p>先登记一下姓名，方便代拿人员联系你</p>
+  <input id="gateName" placeholder="请输入姓名" maxlength="20">
+  <button class="btn" id="gateBtn" onclick="doRegister()">进入</button>
+  <div class="err" id="gateErr"></div>
+</div>
+
+<div id="app" class="hide">
+  <div class="nav">
+    <a href="index.html">🔌 充电桩</a>
+    <span class="on">📦 快递代拿</span>
+  </div>
+  <h1>快递代拿</h1>
+  <div class="slogan">快递不用自己跑，帮你拿到宿舍楼下，送货上门。</div>
+  <div class="pricebar">
+    <div><b>1 元/件</b><small>普通快递</small></div>
+    <div><b>2 元/件</b><small>大件 / 特殊快递</small></div>
+  </div>
+
+  <div class="tabs">
+    <button id="t1" class="on" onclick="tab(1)">我要下单</button>
+    <button id="t2" onclick="tab(2)">我的订单</button>
+    <button id="t3" onclick="tab(3)">查询订单</button>
+  </div>
+
+  <div id="p1">
+    <label style="margin-top:0">快递信息 <span style="color:#5b6478">（可添加多个快递站、多个取件码）</span></label>
+    <div id="itemsWrap"></div>
+    <button class="addBtn" onclick="addItem()">＋ 添加另一个快递</button>
+
+    <label>称呼</label>
+    <input id="fName" placeholder="怎么称呼你" maxlength="20">
+    <label>手机号</label>
+    <input id="fPhone" type="tel" inputmode="numeric" placeholder="11 位手机号" maxlength="15">
+    <label>收货地址</label>
+    <input id="fAddr" placeholder="宿舍楼栋 + 楼层 + 房间号" maxlength="60">
+    <label>备注（选填）</label>
+    <textarea id="fNote" placeholder="放门口 / 到了打电话 / 其他要求" maxlength="100"></textarea>
+
+    <div class="sum">
+      <div class="row2"><span>普通件</span><span><span id="sNormalQty">0</span> 件 × 1 元 = ¥<span id="sNormalAmt">0</span></span></div>
+      <div class="row2 big"><span>大件</span><span><span id="sBigQty">0</span> 件 × 2 元 = ¥<span id="sBigAmt">0</span></span></div>
+      <hr>
+      <div class="row2" style="margin:0"><span style="color:#e8ecf3">总计</span>
+        <span class="total">¥<span id="sTotal">0</span></span></div>
+      <div class="hint" style="color:#7fb894;margin-top:8px">
+        共 <span id="sTotalQty">0</span> 件快递。大件由你自行标记，接单人员核实后如有出入会与你确认。
+      </div>
+    </div>
+    <button class="btn" id="submitBtn" onclick="submitOrder()">提交代拿订单</button>
+    <div class="err" id="formErr"></div>
+  </div>
+
+  <div id="p2" class="hide">
+    <div id="myList"><div class="empty">加载中…</div></div>
+    <button class="btn ghost" onclick="loadMy()">刷新列表</button>
+  </div>
+
+  <div id="p3" class="hide">
+    <label>手机号</label>
+    <input id="qPhone" type="tel" inputmode="numeric" placeholder="下单时填的手机号" maxlength="15">
+    <label>订单编号</label>
+    <input id="qNo" placeholder="例如 KD26103014051234" maxlength="24">
+    <div class="hint">手机号 + 订单编号需同时匹配，否则看不到取件码和详细地址</div>
+    <button class="btn" onclick="queryOrder()">查询</button>
+    <div class="err" id="queryErr"></div>
+    <div id="queryResult" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<div id="detail" class="hide" style="margin-top:6px">
+  <button class="btn ghost" onclick="closeDetail()">← 返回</button>
+  <div id="detailBody"></div>
+</div>
+
+<!-- 支付页 -->
+<div id="pay" class="hide" style="margin-top:6px">
+  <button class="btn ghost" onclick="closePay()">← 返回订单</button>
+  <div id="payBody"></div>
+</div>
+
+<!-- 收款码弹窗 -->
+<div id="qrMask" class="mask hide">
+  <div class="modal">
+    <h3 id="qrTitle">扫码支付</h3>
+    <div class="mno" id="qrNo"></div>
+    <div class="mamt" id="qrAmt">¥0</div>
+    <div class="qrbox" id="qrBoxWrap"><img id="qrImg" alt="收款码" src=""></div>
+    <div id="qrCmdBox" style="display:none;margin:12px 0">
+      <div style="font-size:11px;color:#8b93a7;margin-bottom:6px">付款口令</div>
+      <div id="qrCmdText" style="background:#0f1115;border:1px dashed #2f6b45;border-radius:12px;
+        padding:14px 10px;font-size:14px;color:#9fe3b8;word-break:break-all;line-height:1.6;
+        font-family:ui-monospace,Menlo,monospace;-webkit-user-select:all;user-select:all"></div>
+      <a class="btn" id="qrCmdLink" href="#" style="display:none;text-align:center;text-decoration:none;
+        line-height:1.4;margin-top:10px;color:#05240f">打开微信付款</a>
+      <button class="btn" id="copyBtn" onclick="copyCmd()" style="margin-top:10px">复制口令</button>
+    </div>
+    <div class="tip" id="qrTip">请核对金额与订单号后再付款</div>
+    <div class="tip" style="color:#8b93a7;margin-top:-6px">请核对金额 <b id="qrAmt2">¥0</b> 与订单号后再付款</div>
+    <button class="btn" id="paidBtn" onclick="confirmPaid()">我已付款</button>
+    <button class="btn line" onclick="closeQr()">关闭</button>
+  </div>
+</div>
+
+<div id="admin" class="hide">
+  <div class="nav"><a href="index.html">🔌 充电桩</a><span class="on">📦 快递后台</span></div>
+  <h1>快递代拿 · 管理</h1>
+
+  <div class="filters" style="margin-top:12px">
+    <input id="admKey" placeholder="管理员口令" style="text-align:left">
+    <button class="btn" style="width:86px;margin:0;padding:11px;font-size:14px" onclick="admLoad()">进入</button>
+  </div>
+
+  <div class="stat" id="admStat"></div>
+
+  <div class="filters">
+    <input id="admDate" type="date">
+    <select id="admStatus">
+      <option value="">全部状态</option>
+      <option value="0">待接单</option>
+      <option value="1">已接单</option>
+      <option value="2">取件中</option>
+      <option value="3">配送中</option>
+      <option value="4">已送达</option>
+    </select>
+    <button class="btn" style="width:70px;margin:0;padding:9px;font-size:13px" onclick="admLoad()">筛选</button>
+  </div>
+
+  <div class="tabs">
+    <button id="a1" class="on" onclick="admTab(1)">按快递站分组</button>
+    <button id="a2" onclick="admTab(2)">订单列表</button>
+    <button id="a3" onclick="admTab(3)">支付核对</button>
+  </div>
+
+  <div id="admGrouped"></div>
+  <div id="admOrders" class="hide"></div>
+  <div id="admPay" class="hide"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "https://1517412699-356gtpqv4h.ap-guangzhou.tencentscf.com/api";
+const LS_UID = 'cherry_uid', LS_NAME = 'cherry_name', LS_KEY = 'cherry_admin_key';
+const ST_TEXT = ["待接单", "已接单", "取件中", "配送中", "已送达", "已取消"];
+const ST_STEPS = ["待接单", "已接单", "取件中", "配送中", "已送达"];
+const STATIONS = [
+  { name: "妈妈驿站", icon: "🏪" },
+  { name: "江湾校园通快递柜", icon: "📮" },
+  { name: "喵柜（校园通11号柜）", icon: "🐱" },
+  { name: "邻里驿站", icon: "🏠" },
+  { name: "南门邮政综合服务中心", icon: "🏤" },
+];
+
+const $ = (id) => document.getElementById(id);
+const hide = (id, on) => { $(id).classList.toggle('hide', !on); };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let seq = 0;
+
+function api(params, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const cb = 'cbk' + (++seq) + Date.now();
+    const s = document.createElement('script');
+    let done = false;
+    const qs = Object.keys(params).map((k) => k + '=' + encodeURIComponent(params[k] == null ? '' : params[k])).join('&');
+    const t = setTimeout(() => { cleanup(); reject(new Error('请求超时')); }, timeoutMs || 15000);
+    function cleanup() {
+      clearTimeout(t);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[cb] = (d) => { done = true; cleanup(); resolve(d); };
+    s.onerror = () => { if (!done) { cleanup(); reject(new Error('网络错误')); } };
+    s.src = API + '?' + qs + '&callback=' + cb + '&_=' + Date.now();
+    document.head.appendChild(s);
+  });
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ================= 下单：多快递条目 ================= */
+let items = [];
+const MAX_ITEMS = 10;
+function blankItem() { return { station: "", code: "", qty: 1, big: 0 }; }
+
+function addItem() {
+  if (items.length >= MAX_ITEMS) { toast('最多添加 ' + MAX_ITEMS + ' 条'); return; }
+  items.push(blankItem()); renderItems();
+}
+function delItem(i) {
+  items.splice(i, 1);
+  if (!items.length) items.push(blankItem());
+  renderItems(); calc();
+}
+function pickStation(i, name) {
+  items[i].station = name;
+  renderItems();
+}
+function setQty(i, d) {
+  const v = (parseInt(items[i].qty, 10) || 1) + d;
+  items[i].qty = Math.min(20, Math.max(1, v));
+  renderItems(); calc();
+}
+function setQtyInput(i, el) {
+  let v = parseInt(el.value, 10);
+  if (!(v >= 1)) v = 1;
+  if (v > 20) v = 20;
+  items[i].qty = v; calc();
+}
+function setKind(i, big) { items[i].big = big ? 1 : 0; renderItems(); calc(); }
+function setCode(i, el) { items[i].code = el.value; }
+
+function renderItems() {
+  $('itemsWrap').innerHTML = items.map((it, i) => {
+    const g = STATIONS.map((s) =>
+      '<div class="stCard' + (it.station === s.name ? ' on' : '') + '" onclick="pickStation(' + i + ',\'' + s.name + '\')">' +
+      '<span class="ico">' + s.icon + '</span><span>' + s.name + '</span></div>').join('');
+    return '<div class="item">' +
+      '<div class="itemHead"><b>快递 ' + (i + 1) + '</b>' +
+      (items.length > 1 ? '<button class="del" onclick="delItem(' + i + ')">删除</button>' : '') +
+      '</div>' +
+      '<div class="stGrid">' + g + '</div>' +
+      '<div class="rowline">' +
+        '<input class="code" placeholder="取件码（如 123456）" maxlength="30" value="' + esc(it.code) + '" ' +
+               'oninput="setCode(' + i + ',this)">' +
+        '<div class="qty">' +
+          '<button onclick="setQty(' + i + ',-1)">−</button>' +
+          '<input type="number" inputmode="numeric" value="' + it.qty + '" onchange="setQtyInput(' + i + ',this)">' +
+          '<button onclick="setQty(' + i + ',1)">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kind">' +
+        '<button class="' + (it.big ? '' : 'on') + '" onclick="setKind(' + i + ',0)">普通件 1 元</button>' +
+        '<button class="' + (it.big ? 'on' : '') + '" onclick="setKind(' + i + ',1)">大件 2 元</button>' +
+      '</div>' +
+      '</div>';
+  }).join('');
+}
+
+function calc() {
+  let n = 0, b = 0;
+  items.forEach((it) => {
+    const q = Math.max(1, parseInt(it.qty, 10) || 1);
+    if (it.big) b += q; else n += q;
+  });
+  $('sNormalQty').textContent = n;
+  $('sNormalAmt').textContent = n;
+  $('sBigQty').textContent = b;
+  $('sBigAmt').textContent = b * 2;
+  $('sTotal').textContent = n + b * 2;
+  $('sTotalQty').textContent = n + b;
+}
+
+let submitting = false;
+async function submitOrder() {
+  if (submitting) return;
+  const uid = localStorage.getItem(LS_UID);
+  const name = $('fName').value.trim();
+  const phone = $('fPhone').value.trim();
+  const addr = $('fAddr').value.trim();
+  const note = $('fNote').value.trim();
+  const err = $('formErr');
+  err.textContent = '';
+
+  for (let i = 0; i < items.length; i++) {
+    if (!items[i].station) return (err.textContent = '第 ' + (i + 1) + ' 条：请选择快递站');
+    if (!items[i].code.trim()) return (err.textContent = '第 ' + (i + 1) + ' 条：请填写取件码');
+  }
+  if (!name) return (err.textContent = '请填写称呼');
+  if (!/^\d{6,15}$/.test(phone)) return (err.textContent = '手机号格式不对');
+  if (!addr) return (err.textContent = '请填写收货地址');
+
+  submitting = true;
+  $('submitBtn').disabled = true;
+  $('submitBtn').textContent = '提交中…';
+  try {
+    const payload = items.map((it) => ({ station: it.station, code: it.code.trim(),
+                                         qty: parseInt(it.qty, 10) || 1, big: it.big ? 1 : 0 }));
+    const d = await api({ action: 'xcreate', uid: uid, name: name, phone: phone,
+                          addr: addr, note: note, items: JSON.stringify(payload) });
+    if (!d.ok) {
+      if (d.needReg) { localStorage.removeItem(LS_UID); return boot(); }
+      throw new Error(d.msg || '提交失败');
+    }
+    toast('下单成功，共 ¥' + d.total + '，单号 ' + d.no);
+    items = [blankItem()]; renderItems(); calc();
+    $('fNote').value = '';
+    tab(2);
+    setTimeout(() => openPay(d.no), 400);
+  } catch (e) {
+    err.textContent = '❌ ' + e.message;
+  } finally {
+    submitting = false;
+    $('submitBtn').disabled = false;
+    $('submitBtn').textContent = '提交代拿订单';
+  }
+}
+
+/* ================= 我的订单 ================= */
+async function loadMy() {
+  const box = $('myList');
+  box.innerHTML = '<div class="empty">加载中…</div>';
+  try {
+    const d = await api({ action: 'xlist', uid: localStorage.getItem(LS_UID) });
+    if (!d.ok) throw new Error(d.msg || '加载失败');
+    if (!d.list.length) { box.innerHTML = '<div class="empty">还没有订单，去下单吧</div>'; return; }
+    box.innerHTML = d.list.map((o) => orderCard(o)).join('');
+  } catch (e) {
+    box.innerHTML = '<div class="empty">❌ ' + e.message + '</div>';
+  }
+}
+function orderCard(o) {
+  const st = (o.items || []).map((i) => i.station).filter((v, i, a) => a.indexOf(v) === i);
+  return '<div class="card" onclick="openDetail(\'' + o.no + '\')">' +
+    '<div class="top"><span class="no">' + o.no + '</span>' +
+    '<span class="chip s' + o.status + '">' + o.statusText + '</span></div>' +
+    '<div class="kv"><span>' + o.itemCount + ' 条 / 共 ' + o.totalQty + ' 件</span>' +
+    '<b style="color:#22c55e">¥' + o.total + '</b></div>' +
+    '<div class="kv"><span style="font-size:12px">' + esc(st.join('、')) + '</span><span>' + o.tText + '</span></div>' +
+    '</div>';
+}
+
+/* ================= 详情 ================= */
+async function openDetail(no, uidOverride) {
+  const uid = uidOverride || localStorage.getItem(LS_UID);
+  hide('app', false); hide('detail', true);
+  $('detailBody').innerHTML = '<div class="empty">加载中…</div>';
+  window.scrollTo(0, 0);
+  try {
+    const d = await api({ action: 'xdetail', no: no, uid: uid });
+    if (!d.ok) { $('detailBody').innerHTML = '<div class="empty">❌ ' + (d.msg || '') + '</div>'; return; }
+    $('detailBody').innerHTML = detailHtml(d.order);
+  } catch (e) {
+    $('detailBody').innerHTML = '<div class="empty">❌ ' + e.message + '</div>';
+  }
+}
+function closeDetail() {
+  hide('detail', false); hide('app', true);
+  if (!$('p2').classList.contains('hide')) loadMy();
+}
+function detailHtml(o) {
+  const steps = o.status === 5
+    ? '<div class="steps"><div class="step done" style="flex:1"><div class="dot"></div>已取消</div></div>'
+    : '<div class="steps">' + ST_STEPS.map((t, i) =>
+        '<div class="step' + (i <= o.status ? ' done' : '') + '"><div class="dot"></div>' + t + '</div>').join('') + '</div>';
+
+  const itemsHtml = (o.items || []).map((it) => {
+    const s = STATIONS.filter((x) => x.name === it.station)[0];
+    return '<div class="gi' + (it.picked ? ' picked' : '') + '">' +
+      '<div class="cd">' + esc(it.code) + '</div>' +
+      '<div class="who"><b>' + (s ? s.icon + ' ' : '') + esc(it.station) +
+      (it.big ? '<span class="bigTag">大件</span>' : '') +
+      (it.picked ? '<span class="bigTag" style="background:#0d3320;color:#22c55e">已取</span>' : '') +
+      '</b><small>' + it.qty + ' 件 · ¥' + it.amount + '</small></div></div>';
+  }).join('');
+
+  return '<div class="card">' +
+    '<div class="top"><span class="no">' + o.no + '</span><span class="chip s' + o.status + '">' + o.statusText + '</span></div>' +
+    steps +
+    '<div class="kv"><span>下单时间</span><b>' + o.tText + '</b></div>' +
+    '<div class="kv"><span>收件人</span><b>' + esc(o.name) + '</b></div>' +
+    '<div class="kv"><span>联系电话</span><b>' + esc(o.phone) + '</b></div>' +
+    '<div class="kv"><span>收货地址</span><b>' + esc(o.addr) + '</b></div>' +
+    (o.note ? '<div class="kv"><span>备注</span><b>' + esc(o.note) + '</b></div>' : '') +
+    (o.rider ? '<div class="kv"><span>代拿人员</span><b>' + esc(o.rider) + '</b></div>' : '') +
+    '<div class="kv"><span>支付状态</span><b><span class="payTag p' + o.pay.st + '">' + o.pay.stText + '</span>' +
+    (o.pay.method ? '<span class="payTag p0">' + (o.pay.method === 'wechat' ? '微信' : '支付宝') + '</span>' : '') +
+    '</b></div>' +
+    (o.pay.atText ? '<div class="kv"><span>确认付款</span><b>' + o.pay.atText + '</b></div>' : '') +
+    (o.pay.note ? '<div class="kv"><span>备注</span><b>' + esc(o.pay.note) + '</b></div>' : '') +
+    '</div>' +
+    '<div class="card"><div class="top"><span style="font-size:13px;color:#8b93a7">快递信息（' + o.itemCount + ' 条）</span></div>' +
+    itemsHtml + '</div>' +
+    '<div class="card">' +
+    '<div class="kv"><span>普通件</span><b>' + o.normalQty + ' 件 × 1 元 = ¥' + o.normalQty + '</b></div>' +
+    '<div class="kv"><span>大件</span><b style="color:#f59e0b">' + o.bigQty + ' 件 × 2 元 = ¥' + (o.bigQty * 2) + '</b></div>' +
+    '<div class="kv" style="border-top:1px solid #2a2f3a;margin-top:6px;padding-top:8px">' +
+    '<span>订单金额</span><b style="color:#22c55e;font-size:17px">¥' + o.total + '</b></div></div>' +
+    (o.pay.st === 0
+      ? '<button class="btn" onclick="openPay(\'' + o.no + '\')">去支付 ¥' + o.total + '</button>'
+      : (o.pay.st === 1
+          ? '<div class="payNote">已提交付款确认，等待管理员核对到账后生效。</div>'
+          : (o.pay.st === 2
+              ? '<div class="payNote" style="background:#0d3320;border-color:#1f4d33;color:#9fe3b8">✅ 管理员已确认收款</div>'
+              : '<div class="payNote" style="background:#3a1113;border-color:#5c1a1d;color:#f87171">⚠ ' + o.pay.stText +
+                (o.pay.note ? '：' + esc(o.pay.note) : '') + '，请联系管理员</div>'))) +
+    ((o.status === 0 || o.status === 1)
+      ? '<button class="btn ghost" onclick="cancelOrder(\'' + o.no + '\')">取消订单</button>' : '') +
+    '<button class="btn ghost" style="margin-top:8px" onclick="openDetail(\'' + o.no + '\')">刷新状态</button>';
+}
+async function cancelOrder(no) {
+  if (!confirm('确定取消这个订单吗？')) return;
+  try {
+    const d = await api({ action: 'xcancel', no: no, uid: localStorage.getItem(LS_UID) });
+    if (!d.ok) { alert(d.msg || '取消失败'); return; }
+    toast('订单已取消'); openDetail(no);
+  } catch (e) { alert('取消失败：' + e.message); }
+}
+
+/* ================= 查询 ================= */
+async function queryOrder() {
+  const phone = $('qPhone').value.trim(), no = $('qNo').value.trim();
+  $('queryErr').textContent = ''; $('queryResult').innerHTML = '';
+  if (!phone || !no) { $('queryErr').textContent = '手机号和订单编号都要填'; return; }
+  try {
+    const d = await api({ action: 'xdetail', no: no, phone: phone });
+    if (!d.ok) {
+      $('queryErr').textContent = d.msg || '查询失败';
+      if (d.brief) $('queryResult').innerHTML = orderCard(d.brief);
+      return;
+    }
+    $('queryResult').innerHTML = detailHtml(d.order);
+  } catch (e) { $('queryErr').textContent = '❌ ' + e.message; }
+}
+
+/* ================= 支付 ================= */
+let payOrder = null, payMethod = "", qrInfo = null;
+
+async function openPay(no) {
+  hide('app', false); hide('detail', false); hide('pay', true);
+  $('payBody').innerHTML = '<div class="empty">加载中…</div>';
+  window.scrollTo(0, 0);
+  try {
+    const d = await api({ action: 'xdetail', no: no, uid: localStorage.getItem(LS_UID) });
+    const qi = await api({ action: 'qrinfo' });
+    if (!d.ok) { $('payBody').innerHTML = '<div class="empty">❌ ' + (d.msg || '') + '</div>'; return; }
+    payOrder = d.order; qrInfo = qi; payMethod = "";
+    renderPay();
+  } catch (e) { $('payBody').innerHTML = '<div class="empty">❌ ' + e.message + '</div>'; }
+}
+function closePay() { hide('pay', false); hide('app', true); if (!$('p2').classList.contains('hide')) loadMy(); }
+
+function renderPay() {
+  const o = payOrder;
+  const cfg = (qrInfo && qrInfo.cfg) || { wechat: 1, alipay: 1 };
+  const has = (qrInfo && qrInfo.has) || {};
+
+  if (o.pay.st !== 0) {
+    $('payBody').innerHTML =
+      '<div class="card" style="text-align:center;padding:26px 14px">' +
+      '<div style="font-size:34px;margin-bottom:8px">' + (o.pay.st === 2 ? '✅' : (o.pay.st === 1 ? '⏳' : '⚠️')) + '</div>' +
+      '<div style="font-size:16px;font-weight:600">' + o.pay.stText + '</div>' +
+      '<div class="hint" style="margin-top:8px">' +
+      (o.pay.st === 1 ? '你已提交付款确认，管理员核对到账后会更新状态。' :
+       o.pay.st === 2 ? '管理员已确认收款，感谢使用。' :
+       '请联系管理员处理' + (o.pay.note ? '：' + esc(o.pay.note) : '。')) + '</div>' +
+      '<div class="kv" style="justify-content:center;gap:14px;margin-top:14px">' +
+      '<span>单号 ' + o.no + '</span><b>¥' + o.total + '</b></div></div>' +
+      '<button class="btn ghost" onclick="openDetail(\'' + o.no + '\')">查看订单详情</button>';
+    return;
+  }
+
+  const pc = (m, icon, label) => {
+    const on = cfg[m] && (has[m] || (m === 'wechat' && qrInfo && qrInfo.cmd));
+    const isCmd = (m === 'wechat' && qrInfo && qrInfo.cmd);
+    return '<div class="pc' + (payMethod === m ? ' on' : '') + '"' +
+      (on ? ' onclick="choosePay(\'' + m + '\')"' : ' style="opacity:.4"') + '>' +
+      '<span class="ico">' + icon + '</span><b>' + label + '</b>' +
+      '<div style="font-size:10px;margin-top:4px">' +
+      (on ? (isCmd ? '点我复制付款口令' : '点击扫码支付') : '暂不可用') + '</div></div>';
+  };
+
+  $('payBody').innerHTML =
+    '<div class="card"><div class="payAmount">' +
+    '<div style="font-size:12px;color:#8b93a7">需支付</div>' +
+    '<div class="big">¥' + o.total + '</div>' +
+    '<div class="no">订单号 ' + o.no + '</div></div></div>' +
+    '<div class="hint">选择支付方式</div>' +
+    '<div class="payopt">' + pc('wechat', '💚', '微信支付') + pc('alipay', '💙', '支付宝') + '</div>' +
+    '<div class="payNote">扫码付款后请点「我已付款」，管理员核对到账后订单才会显示已收款。<br>' +
+    '请务必核对金额 ¥' + o.total + ' 与订单号，避免付错。</div>' +
+    '<button class="btn ghost" onclick="openDetail(\'' + o.no + '\')">查看订单详情</button>';
+}
+
+function choosePay(m) {
+  if (!qrInfo || !qrInfo.cfg[m] || (!qrInfo.has[m] && !qrInfo.cmd)) { toast('该支付方式暂不可用'); return; }
+  payMethod = m;
+  renderPay();
+  const isCmd = (m === 'wechat' && qrInfo.cmd);
+  $('qrTitle').textContent = (m === 'wechat' ? '微信' : '支付宝') + (isCmd ? '付款口令' : '扫码支付');
+  $('qrNo').textContent = '订单号 ' + payOrder.no;
+  $('qrAmt').textContent = '¥' + payOrder.total;
+  $('qrAmt2').textContent = '¥' + payOrder.total;
+
+  if (isCmd) {
+    const cmd = String(qrInfo.cmd || '').trim();
+    const isLink = /^(weixin|weixin:\/\/|alipays|alipay|https?):/i.test(cmd) ||
+                   /^weixin:\/\//i.test(cmd) || /^https?:\/\//i.test(cmd);
+    $('qrCmdBox').style.display = '';
+    $('qrBoxWrap').style.display = 'none';
+    $('qrCmdText').textContent = cmd;
+    if (isLink) {
+      $('qrCmdLink').style.display = '';
+      $('qrCmdLink').href = cmd;
+      $('copyBtn').style.display = 'none';
+      $('qrTip').innerHTML = '① 点下面「打开微信付款」<br>② 会直接进入付款页，核对金额后付款<br>' +
+        '<span style="color:#5b6478">如果没反应，说明当前环境不支持跳转，请改用收款码</span>';
+    } else {
+      $('qrCmdLink').style.display = 'none';
+      $('copyBtn').style.display = '';
+      $('qrTip').innerHTML = '① 点下面「复制口令」<br>' +
+        '② 打开微信，粘贴发送给「文件传输助手」或任意聊天<br>' +
+        '③ 点那条消息里的口令，直接进入付款';
+    }
+  } else {
+    $('qrCmdBox').style.display = 'none';
+    $('qrBoxWrap').style.display = '';
+    $('qrImg').src = API + '?action=qrimg&type=' + m + '&_=' + Date.now();
+    $('qrTip').innerHTML = '⚠️ 微信/支付宝无法扫描本机屏幕上的码<br>' +
+      '正确做法：<b>长按图片保存到相册</b> → 打开微信「扫一扫」→ 右上角「相册」→ 选这张图<br>' +
+      '或者用另一台手机扫这个码。';
+  }
+  hide('qrMask', true);
+}
+
+function copyCmd() {
+  const txt = $('qrCmdText').textContent || '';
+  const done = () => { $('copyBtn').textContent = '✅ 已复制，去微信粘贴'; toast('口令已复制'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else fallback();
+  function fallback() {
+    const t = document.createElement('textarea');
+    t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); done(); }
+    catch (e) { alert('复制失败，请长按上面的文字手动复制'); }
+    document.body.removeChild(t);
+  }
+}
+function closeQr() { hide('qrMask', false); }
+async function confirmPaid() {
+  const btn = $('paidBtn');
+  if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = '提交中…';
+  try {
+    const d = await api({ action: 'xpay', uid: localStorage.getItem(LS_UID),
+                          no: payOrder.no, method: payMethod });
+    if (!d.ok) throw new Error(d.msg || '提交失败');
+    closeQr();
+    toast('已提交，等待管理员核实');
+    payOrder.pay.st = 1; payOrder.pay.stText = '待人工核实'; payOrder.pay.method = payMethod;
+    renderPay();
+    setTimeout(() => showSlipUpload(), 300);
+  } catch (e) {
+    alert('❌ ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '我已付款';
+  }
+}
+
+function showSlipUpload() {
+  const box = $('payBody');
+  box.innerHTML += '<div class="card" id="slipBox">' +
+    '<div class="top"><span style="font-size:13px">上传付款截图（可选）</span></div>' +
+    '<div class="hint" style="margin-bottom:10px">上传后管理员能更快核对到账</div>' +
+    '<button class="btn ghost" onclick="pickSlip()">选择截图</button>' +
+    '<input type="file" id="slipInput" accept="image/*" style="display:none" onchange="onSlip(this)">' +
+    '<div class="hint" id="slipMsg" style="margin-top:8px"></div></div>';
+}
+function pickSlip() { $('slipInput').click(); }
+function compressImage(file, maxW) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const sc = Math.min(1, maxW / img.width);
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc);
+      c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('图片读取失败')); };
+    img.src = url;
+  });
+}
+async function onSlip(el) {
+  const f = el.files && el.files[0];
+  if (!f) return;
+  const msg = $('slipMsg');
+  msg.textContent = '处理中…';
+  try {
+    const data = await compressImage(f, 900);
+    const body = new URLSearchParams();
+    body.append('no', payOrder.no);
+    body.append('uid', localStorage.getItem(LS_UID) || '');
+    body.append('data', data);
+    await fetch(API + '?action=xslip', { method: 'POST', mode: 'no-cors', body: body });
+    await new Promise((r) => setTimeout(r, 1200));
+    const d = await api({ action: 'xdetail', no: payOrder.no, uid: localStorage.getItem(LS_UID) });
+    if (d.ok && d.order.pay.shot) msg.innerHTML = '<span style="color:#22c55e">✅ 截图已上传</span>';
+    else msg.innerHTML = '<span style="color:#f87171">上传失败，请重试</span>';
+  } catch (e) {
+    msg.innerHTML = '<span style="color:#f87171">❌ ' + e.message + '</span>';
+  }
+}
+
+/* ================= 后台 ================= */
+let admData = null;
+const openGroups = {};
+function admKeyVal() {
+  const k = $('admKey').value.trim() || localStorage.getItem(LS_KEY) || '';
+  if (k) localStorage.setItem(LS_KEY, k);
+  return k;
+}
+function admTab(n) {
+  $('a1').classList.toggle('on', n === 1);
+  $('a2').classList.toggle('on', n === 2);
+  $('a3').classList.toggle('on', n === 3);
+  hide('admGrouped', n === 1); hide('admOrders', n === 2); hide('admPay', n === 3);
+}
+async function admLoad() {
+  const key = admKeyVal();
+  if (!key) { $('admGrouped').innerHTML = '<div class="empty">请输入口令</div>'; return; }
+  $('admGrouped').innerHTML = '<div class="empty">加载中…</div>';
+  try {
+    const d = await api({ action: 'xadmin', key: key,
+                          date: $('admDate').value || '', status: $('admStatus').value || '' });
+    if (!d.ok) { $('admGrouped').innerHTML = '<div class="empty">❌ ' + (d.msg || '口令不对') + '</div>'; return; }
+    try { qrInfo = await api({ action: 'qrinfo' }); } catch (e) { qrInfo = null; }
+    admData = d; renderAdm();
+  } catch (e) { $('admGrouped').innerHTML = '<div class="empty">❌ ' + e.message + '</div>'; }
+}
+function renderAdm() {
+  const d = admData, s = d.stats;
+  $('admStat').innerHTML =
+    '<div><b style="color:#f59e0b">' + s.pendingItems + '</b><small>待取快递（件）</small></div>' +
+    '<div><b style="color:#f59e0b">' + s.pending + '</b><small>待接单</small></div>' +
+    '<div><b>' + s.dayCount + '</b><small>' + d.day + ' 订单</small></div>' +
+    '<div><b style="color:#22c55e">¥' + s.dayRevenue + '</b><small>' + d.day + ' 营业额</small></div>';
+
+  let h = '';
+  const has = d.groups.filter((g) => g.items.length);
+  if (!has.length) h = '<div class="empty">' + d.day + ' 没有待取快递</div>';
+  else {
+    h = '<div class="hint" style="margin:0 0 10px">按快递站汇总，共 ' + s.pendingItems +
+        ' 件待取。点标题展开/折叠，取到一件勾一件。</div>';
+    for (const g of d.groups) {
+      const st = STATIONS.filter((x) => x.name === g.station)[0] || { icon: '📦' };
+      const isOpen = openGroups[g.station] !== false;
+      const rows = g.items.map((it) =>
+        '<div class="gi' + (it.picked ? ' picked' : '') + '">' +
+        '<div class="cd">' + esc(it.code) + '</div>' +
+        '<div class="who"><b>' + esc(it.name) + (it.big ? '<span class="bigTag">大件</span>' : '') + '</b>' +
+        '<small>' + esc(it.no) + ' · ' + it.qty + '件</small></div>' +
+        '<button class="' + (it.picked ? 'ok' : '') + '" onclick="markPick(\'' + it.no + '\',\'' + it.iid + '\',' + (it.picked ? 0 : 1) + ')">' +
+        (it.picked ? '已取' : '标记已取') + '</button></div>').join('');
+      h += '<div class="grp"><div class="grpHead' + (isOpen ? ' open' : '') + '" onclick="toggleGroup(\'' + g.station + '\')">' +
+        '<span class="ico">' + st.icon + '</span><span class="nm">' + g.station + '</span>' +
+        '<span class="cnt">' + g.qty + ' 件 / ' + g.count + ' 条</span><span class="arw">▶</span></div>' +
+        (isOpen ? '<div class="grpBody">' + rows + '</div>' : '') + '</div>';
+    }
+  }
+  $('admGrouped').innerHTML = h;
+
+  const list = d.list;
+  if (!list.length) { $('admOrders').innerHTML = '<div class="empty">' + d.day + ' 没有订单</div>'; return; }
+  $('admOrders').innerHTML = list.map((o) => {
+    const its = (o.items || []).map((it) =>
+      '<div class="kv"><span>' + esc(it.station) + (it.big ? ' · 大件' : '') +
+      (it.picked ? ' · <span style="color:#22c55e">已取</span>' : '') + '</span>' +
+      '<b class="mono">' + esc(it.code) + ' ×' + it.qty + '</b></div>').join('');
+    let acts = '<div class="acts">';
+    [[1, '接单'], [2, '取件中'], [3, '配送中'], [4, '已送达']].forEach(([st, label]) => {
+      if (o.status < st) acts += '<button class="go" onclick="setSt(\'' + o.no + '\',' + st + ')">' + label + '</button>';
+    });
+    if (o.status < 4) acts += '<button class="bad" onclick="setSt(\'' + o.no + '\',5)">取消</button>';
+    acts += '</div>';
+    return '<div class="card">' +
+      '<div class="top"><span class="no">' + o.no + '</span><span class="chip s' + o.status + '">' + o.statusText + '</span></div>' +
+      '<div class="kv"><span>' + esc(o.name) + ' · ' + esc(o.phone) + '</span><b>' + o.tText + '</b></div>' +
+      '<div class="kv"><span>地址</span><b style="max-width:62%">' + esc(o.addr) + '</b></div>' +
+      (o.note ? '<div class="kv"><span>备注</span><b style="max-width:62%">' + esc(o.note) + '</b></div>' : '') +
+      '<div style="border-top:1px solid #2a2f3a;margin:8px 0"></div>' + its +
+      '<div class="kv" style="margin-top:6px"><span>合计 ' + o.totalQty + ' 件</span>' +
+      '<b style="color:#22c55e">¥' + o.total + '</b></div>' + acts + '</div>';
+  }).join('');
+
+  renderAdmPay(list);
+}
+
+/* ---- 支付核对 ---- */
+function renderAdmPay(list) {
+  const cfg = (qrInfo && qrInfo.cfg) || { wechat: 1, alipay: 1 };
+  const has = (qrInfo && qrInfo.has) || {};
+  const sorted = list.slice().sort((a, b) => {
+    const w = (o) => (o.pay.st === 1 ? 0 : (o.pay.st === 0 ? 1 : 2));
+    return w(a) - w(b) || b.t - a.t;
+  });
+  const need = sorted.filter((o) => o.pay.st === 1).length;
+
+  let h = '<div class="hint" style="margin:0 0 10px">待核实 ' + need + ' 笔 · 点缩略图看付款截图</div>';
+
+  if (!sorted.length) h += '<div class="empty">' + admData.day + ' 没有订单</div>';
+  else {
+    h += '<div class="card">';
+    h += sorted.map((o) => {
+      const p = o.pay;
+      let acts = '<div class="acts">';
+      if (p.st !== 2) acts += '<button class="go" onclick="setPay(\'' + o.no + '\',2)">确认收款</button>';
+      if (p.st !== 3) acts += '<button class="bad" onclick="setPay(\'' + o.no + '\',3)">付款异常</button>';
+      if (p.st === 2) acts += '<button class="bad" onclick="setPay(\'' + o.no + '\',4)">标记退款</button>';
+      acts += '</div>';
+      return '<div class="payRow">' +
+        (p.shot
+          ? '<img class="shot" src="' + API + '?action=shot&no=' + o.no + '&_=' + Date.now() +
+            '" onclick="window.open(this.src)" alt="截图">'
+          : '<div class="shot" style="width:40px;height:40px;border-radius:8px;border:1px dashed #2a2f3a;' +
+            'display:flex;align-items:center;justify-content:center;font-size:9px;color:#5b6478">无</div>') +
+        '<div class="pl"><b>' + esc(o.name) + ' · ¥' + o.total +
+        '<span class="payTag p' + p.st + '">' + p.stText + '</span></b>' +
+        '<small>' + o.no + ' · ' + (p.method === 'wechat' ? '微信' : (p.method === 'alipay' ? '支付宝' : '未选')) +
+        (p.atText ? ' · ' + p.atText : '') + '</small></div>' + acts + '</div>';
+    }).join('');
+    h += '</div>';
+  }
+
+  /* 收款码管理 */
+  const qr = (t, label, icon) => {
+    const on = cfg[t];
+    return '<div class="one"><small>' + icon + ' ' + label + '</small>' +
+      (has[t] ? '<img src="' + API + '?action=qrimg&type=' + t + '&_=' + Date.now() + '" alt="">'
+              : '<div style="padding:26px 0;color:#5b6478;font-size:11px">未上传</div>') +
+      '<button onclick="pickQr(\'' + t + '\')">上传/更换</button>' +
+      '<button class="' + (on ? '' : 'off') + '" onclick="togglePay(\'' + t + '\',' + (on ? 0 : 1) + ')">' +
+      (on ? '点击停用' : '点击启用') + '</button></div>';
+  };
+  h += '<div class="card"><div class="top"><span style="font-size:13px">微信付款口令</span></div>' +
+    '<input id="cmdInput" value="' + esc((qrInfo && qrInfo.cmd) || '') +
+    '" placeholder="例如 #付款：leon（GtLYF1435）" style="font-size:13px">' +
+    '<div class="hint">填了口令后，用户点「微信支付」会直接显示口令 + 一键复制按钮（不再显示收款码）。留空则回到扫码模式。</div>' +
+    '<button class="btn ghost" onclick="saveCmd()">保存口令</button></div>';
+
+  h += '<div class="card"><div class="top"><span style="font-size:13px">收款码管理</span></div>' +
+    '<div class="qrset">' + qr('wechat', '微信', '💚') + qr('alipay', '支付宝', '💙') + '</div>' +
+    '<div class="hint">图片存在私有存储桶，只有通过本站才能看到，不会出现在公开图床。</div>' +
+    '<input type="file" id="qrFile" accept="image/*" style="display:none" onchange="onQrFile(this)">' +
+    '</div>';
+
+  $('admPay').innerHTML = h;
+}
+
+let qrUploadType = '';
+async function saveCmd() {
+  const v = $('cmdInput').value.trim();
+  try {
+    const d = await api({ action: 'paycfg', key: admKeyVal(), cmd: v });
+    if (!d.ok) { alert(d.msg || '保存失败'); return; }
+    qrInfo = { cfg: d.cfg, has: (qrInfo && qrInfo.has) || {}, cmd: d.cmd || '' };
+    toast(v ? '口令已保存，用户将看到口令支付' : '口令已清空，恢复扫码模式');
+    renderAdm();
+  } catch (e) { alert('保存失败：' + e.message); }
+}
+function pickQr(t) { qrUploadType = t; $('qrFile').value = ''; $('qrFile').click(); }
+async function onQrFile(el) {
+  const f = el.files && el.files[0];
+  if (!f) return;
+  try {
+    const data = await compressImage(f, 800);
+    const body = new URLSearchParams();
+    body.append('type', qrUploadType);
+    body.append('data', data);
+    await fetch(API + '?action=setqr', { method: 'POST', mode: 'no-cors', body: body });
+    await new Promise((r) => setTimeout(r, 1500));
+    qrInfo = await api({ action: 'qrinfo' });
+    toast('收款码已更新');
+    renderAdm();
+  } catch (e) { alert('上传失败：' + e.message); }
+}
+async function togglePay(t, on) {
+  try {
+    const d = await api({ action: 'paycfg', key: admKeyVal(), type: t, on: on });
+    if (!d.ok) { alert(d.msg || '操作失败'); return; }
+    qrInfo = { cfg: d.cfg, has: (qrInfo && qrInfo.has) || {} };
+    toast((t === 'wechat' ? '微信' : '支付宝') + (on ? '已启用' : '已停用'));
+    renderAdm();
+  } catch (e) { alert('操作失败：' + e.message); }
+}
+async function setPay(no, st) {
+  const names = { 2: '确认收款', 3: '标记付款异常', 4: '标记已退款' };
+  if (!confirm('确定将该订单标记为「' + names[st] + '」？')) return;
+  let note = '';
+  if (st !== 2) note = prompt('备注（选填）', '') || '';
+  try {
+    const d = await api({ action: 'xpayadmin', key: admKeyVal(), no: no, st: st, note: note });
+    if (!d.ok) { alert(d.msg || '操作失败'); return; }
+    toast('已标记为「' + d.stText + '」');
+    admLoad();
+  } catch (e) { alert('操作失败：' + e.message); }
+}
+function toggleGroup(name) {
+  openGroups[name] = openGroups[name] === false ? true : false;
+  renderAdm();
+}
+async function markPick(no, iid, picked) {
+  try {
+    const d = await api({ action: 'xpick', key: admKeyVal(), no: no, iid: iid, picked: picked });
+    if (!d.ok) { alert(d.msg || '操作失败'); return; }
+    await admLoad();
+    if (d.allPicked) toast('该订单所有快递已取齐，可以安排配送了');
+  } catch (e) { alert('操作失败：' + e.message); }
+}
+async function setSt(no, st) {
+  let rider = '';
+  if (st === 1) rider = prompt('接单人员姓名（可留空）', '') || '';
+  try {
+    const d = await api({ action: 'xstatus', key: admKeyVal(), no: no, status: st, rider: rider });
+    if (!d.ok) { alert(d.msg || '操作失败'); return; }
+    toast('已更新为「' + d.statusText + '」');
+    admLoad();
+  } catch (e) { alert('操作失败：' + e.message); }
+}
+
+/* ================= 启动 ================= */
+function tab(n) {
+  [1, 2, 3].forEach((i) => { $('t' + i).classList.toggle('on', i === n); hide('p' + i, i === n); });
+  hide('detail', false);
+  if (n === 2) loadMy();
+}
+function doRegister() {
+  const v = $('gateName').value.trim();
+  if (!v) { $('gateErr').textContent = '请填写姓名'; return; }
+  $('gateBtn').disabled = true;
+  api({ action: 'register', name: v }).then((d) => {
+    if (!d.ok) throw new Error(d.msg || '登记失败');
+    localStorage.setItem(LS_UID, d.id);
+    localStorage.setItem(LS_NAME, d.name);
+    hide('gate', false); hide('app', true);
+    initApp();
+  }).catch((e) => { $('gateErr').textContent = '❌ ' + e.message; })
+    .finally(() => { $('gateBtn').disabled = false; });
+}
+function initApp() {
+  hide('app', true);
+  $('fName').value = localStorage.getItem(LS_NAME) || '';
+  if (!items.length) items = [blankItem()];
+  renderItems(); calc();
+  tab(1);
+}
+function boot() {
+  if (/[?&]admin=1/.test(location.search)) {
+    hide('app', false); hide('gate', false); hide('admin', true);
+    document.title = '快递代拿 · 管理';
+    $('admDate').value = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    admTab(1);
+    if (localStorage.getItem(LS_KEY)) admLoad();
+    return;
+  }
+  hide('admin', false);
+  if (!localStorage.getItem(LS_UID)) { hide('app', false); hide('gate', true); return; }
+  hide('gate', false);
+  initApp();
+  const m = location.search.match(/[?&]no=([A-Za-z0-9]+)/);
+  if (m) openDetail(m[1]);
+}
+boot();
+</script>
+</body>
+</html>
