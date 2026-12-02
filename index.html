@@ -113,7 +113,9 @@ text-align:center;border-radius:50%;background:#232a35;color:#8b93a7;font-size:1
 user-select:none}
 .qr-close:active{background:#2d3542}
 .qr-stop{display:block;font-size:15px;font-weight:700;color:#ffd7d5;background:#4a1f1e;
-border:1px solid #7a2e2b;border-radius:10px;padding:10px 14px;margin-bottom:16px;letter-spacing:.4px}
+border:1px solid #7a2e2b;border-radius:10px;padding:12px 14px;margin-bottom:16px;
+line-height:1.6;text-align:center;letter-spacing:.3px}
+.qr-stop b{color:#ffb3b0;font-weight:700}
 .qr-tag{display:inline-block;font-size:13px;font-weight:600;color:#05240f;background:#22c55e;
 padding:5px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:.3px}
 .qr-wrap{position:relative;width:200px;height:200px;margin:0 auto;border-radius:20px;overflow:hidden;
@@ -152,7 +154,7 @@ background:#22c55e;color:#05240f}
   <div class="wbox qrbox">
     <div class="qr-close" onclick="closeWelcome()">✕</div>
 
-    <div class="qr-stop">网页版功能已停用</div>
+    <div class="qr-stop">网页版已停用<br>全部功能已转移到小程序 <b>校小鹿</b></div>
 
     <div class="qr-tag">现已上线小程序版本</div>
 
@@ -167,7 +169,7 @@ background:#22c55e;color:#05240f}
 
     <div class="qr-search">微信搜索 <b>校小鹿</b></div>
 
-    <div class="qr-note">下单、支付、查订单请到小程序，网页版不再提供功能</div>
+    <div class="qr-note">充电桩、下单、支付、查订单都在小程序里</div>
 
     <button class="wbtn" onclick="closeWelcome()">我知道了</button>
   </div>
@@ -176,7 +178,7 @@ background:#22c55e;color:#05240f}
 <!-- ============ 停用页（开屏关掉后看到的就是这个） ============ -->
 <div id="stopped" class="stopwrap" style="display:none">
   <div class="stopcard">
-    <div class="qr-stop">网页版功能已停用</div>
+    <div class="qr-stop">网页版已停用<br>全部功能已转移到小程序 <b>校小鹿</b></div>
 
     <div class="qr-wrap" onclick="zoomQr(1)">
       <img class="qr-img" src="miniapp-qr.jpg" alt="校小鹿小程序码">
@@ -189,7 +191,7 @@ background:#22c55e;color:#05240f}
 
     <div class="qr-search">微信搜索 <b>校小鹿</b></div>
 
-    <div class="qr-note">所有功能已迁移到小程序，网页版不再提供服务</div>
+    <div class="qr-note">充电桩、下单、支付、查订单都在小程序里</div>
   </div>
 </div>
 
@@ -469,8 +471,10 @@ function closeWelcome() {
 /* 展示停用页，隐藏看板（看板 DOM 保留，随时可恢复） */
 function showStop() {
   if (!$('stopped')) return;
-  show('app', false); show('gate', false); show('blocked', false);
+  show('app', false); show('gate', false); show('blocked', false); show('admin', false);
   show('stopped', true);
+  /* 停掉可能已经在跑的轮询，别再请求充电桩 */
+  try { if (timer) { clearInterval(timer); timer = null; } } catch (e) {}
 }
 
 /* ================== 启动 ================== */
@@ -486,6 +490,7 @@ function showStop() {
      看板、注册门、后台的 DOM 与 JS 全部保留，只是不给普通访客展示。
      以后要恢复：把下面两行删掉，放开再往下的原有逻辑即可。 */
   showStop();
+  return;   /* ← 关键：不 return 的话下面会把看板重新显示出来 */
 
   /* ---------- 以下为原逻辑，留存备用（当前不会执行） ---------- */
   let running_ = true;
