@@ -296,7 +296,7 @@ async function doRegister() {
   $('regBtn').disabled = true;
   $('gateErr').textContent = '';
   try {
-    const d = await api({ action: 'register', name: v });
+    const d = await api({ action: 'register', name: v, src: 'web' });
     if (!d.ok) throw new Error(d.msg || '注册失败');
     localStorage.setItem(LS_UID, d.id);
     localStorage.setItem(LS_NAME, d.name);

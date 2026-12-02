@@ -127,6 +127,7 @@ padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;poi
     <button id="t12" onclick="tab(12)">发券 · 公告</button>
     <button id="t13" onclick="tab(13)">消息通知</button>
     <button id="t14" onclick="tab(14)">浮窗文案</button>
+    <button id="t15" onclick="tab(15)">用户</button>
   </div>
 
   <div id="p1"></div>
@@ -143,6 +144,7 @@ padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;poi
   <div id="p12" class="hide"></div>
   <div id="p13" class="hide"></div>
   <div id="p14" class="hide"></div>
+  <div id="p15" class="hide"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -207,7 +209,7 @@ function setRange(mode) {
 function tab(n) {
   CUR_TAB = n;
   /* 上限跟着实际 tab 数走，加新 tab 时只改这一处 */
-  const TAB_MAX = 14;
+  const TAB_MAX = 15;
   for (let i = 1; i <= TAB_MAX; i++) {
     const el = $('t' + i), pe = $('p' + i);
     if (el) el.classList.toggle('on', i === n);
@@ -226,6 +228,7 @@ function tab(n) {
   if (n === 12) loadGrant();
   if (n === 13) loadNotify();
   if (n === 14) loadWelcome();
+  if (n === 15) loadUsers();
 }
 
 async function loadAll() {
@@ -1224,6 +1227,47 @@ async function auditRv(id, st) {
   } else {
     toast(d.msg || '操作失败');
   }
+}
+
+/** 用户列表：小程序用户和老网站用户分开展示 */
+async function loadUsers() {
+  const d = await call('admin');
+  if (!d.ok) { $('p15').innerHTML = '<div class="card"><div class="empty">' + esc(d.msg || '加载失败') + '</div></div>'; return; }
+
+  const all = d.users || [];
+  const mp = all.filter((x) => x.src === 'mp');
+  const web = all.filter((x) => x.src === 'web');
+
+  const fmtU = (x) => {
+    const tags = [];
+    if (x.hasWid) tags.push('<span class="tag t-ok">微信</span>');
+    if (x.ordered) tags.push('<span class="tag t-ok">下过单</span>');
+    if (x.blocked) tags.push('<span class="tag t-off">已下线</span>');
+    return '<tr>' +
+      '<td>' + esc(x.name || '-') + '</td>' +
+      '<td class="mono" style="font-size:11px;color:var(--txt3)">' + esc(x.id.slice(0, 10)) + '…</td>' +
+      '<td style="font-size:12px;color:var(--txt2)">' + rvTime(x.created) + '</td>' +
+      '<td style="font-size:12px;color:var(--txt2)">' + rvTime(x.lastSeen) + '</td>' +
+      '<td>' + (tags.join(' ') || '<span style="color:var(--txt3)">-</span>') + '</td>' +
+      '</tr>';
+  };
+
+  const table = (rows) =>
+    '<table><thead><tr><th>姓名</th><th>用户ID</th><th>注册</th><th>最近活跃</th><th>标记</th></tr></thead><tbody>' +
+    rows.map(fmtU).join('') + '</tbody></table>';
+
+  $('p15').innerHTML =
+    '<div class="card"><h3>小程序用户（' + mp.length + '）</h3>' +
+      (mp.length ? table(mp) : '<div class="empty">还没有小程序用户</div>') +
+      '<div class="hint">绑过微信或下过单的用户算小程序用户，按最近活跃排序。</div></div>' +
+
+    '<div class="card"><h3>老网站用户（' + web.length + '）</h3>' +
+      (web.length ? table(web) : '<div class="empty">没有老网站用户</div>') +
+      '<div class="hint">只在网站填过姓名、没绑微信也没下过单的，判定为老网站用户。</div></div>' +
+
+    '<div class="card"><h3>说明</h3>' +
+      '<div class="hint">共 ' + d.total + ' 人：小程序 ' + (d.mp || mp.length) + ' 人，老网站 ' + (d.web || web.length) + ' 人。<br>' +
+      '新注册的用户会带上来源标记；历史用户按「有 openid / 下过单」推断为小程序，其余归入老网站。</div></div>';
 }
 
 async function loadReviews() {
