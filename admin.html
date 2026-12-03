@@ -1229,6 +1229,12 @@ async function auditRv(id, st) {
   }
 }
 
+function copyTxt(t) {
+  if (!t) return;
+  try { navigator.clipboard.writeText(t); toast('已复制 ' + t); }
+  catch (e) { prompt('手动复制', t); }
+}
+
 /** 用户列表：小程序用户和老网站用户分开展示 */
 async function loadUsers() {
   const d = await call('admin');
@@ -1243,8 +1249,13 @@ async function loadUsers() {
     if (x.hasWid) tags.push('<span class="tag t-ok">微信</span>');
     if (x.ordered) tags.push('<span class="tag t-ok">下过单</span>');
     if (x.blocked) tags.push('<span class="tag t-off">已下线</span>');
+    const ph = x.phone
+      ? '<a href="tel:' + esc(x.phone) + '" style="color:var(--ok);text-decoration:none">' + esc(x.phone) + '</a>' +
+        '<button class="btn sm sec" style="margin-left:6px;padding:2px 8px" onclick="copyTxt(\'' + esc(x.phone) + '\')">复制</button>'
+      : '<span style="color:var(--txt3)">-</span>';
     return '<tr>' +
-      '<td>' + esc(x.name || '-') + '</td>' +
+      '<td><b>' + esc(x.name || '-') + '</b></td>' +
+      '<td>' + ph + '</td>' +
       '<td class="mono" style="font-size:11px;color:var(--txt3)">' + esc(x.id.slice(0, 10)) + '…</td>' +
       '<td style="font-size:12px;color:var(--txt2)">' + rvTime(x.created) + '</td>' +
       '<td style="font-size:12px;color:var(--txt2)">' + rvTime(x.lastSeen) + '</td>' +
@@ -1253,7 +1264,7 @@ async function loadUsers() {
   };
 
   const table = (rows) =>
-    '<table><thead><tr><th>姓名</th><th>用户ID</th><th>注册</th><th>最近活跃</th><th>标记</th></tr></thead><tbody>' +
+    '<table><thead><tr><th>姓名</th><th>电话</th><th>用户ID</th><th>注册</th><th>最近活跃</th><th>标记</th></tr></thead><tbody>' +
     rows.map(fmtU).join('') + '</tbody></table>';
 
   $('p15').innerHTML =
