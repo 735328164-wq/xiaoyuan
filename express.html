@@ -295,6 +295,8 @@ background:#252b36;border:1px solid var(--line);color:var(--txt)}
   <div class="nav"><a href="index.html">🔌 充电桩</a><span class="on">📦 快递后台</span></div>
   <h1>快递代拿 · 管理</h1>
 
+  <div class="tip" style="margin:6px 0 0">订单、取件、收款已统一到 <a href="admin.html" style="color:var(--free);text-decoration:underline">经营管理后台</a>；本页保留作旧入口（收款码 / 口令设置仍在这里）。</div>
+
   <div class="filters" style="margin-top:12px">
     <input id="admKey" placeholder="管理员口令" style="text-align:left">
     <button class="btn" style="width:86px;margin:0;padding:11px;font-size:14px" onclick="admLoad()">进入</button>
@@ -955,7 +957,7 @@ async function onQrFile(el) {
     const body = new URLSearchParams();
     body.append('type', qrUploadType);
     body.append('data', data);
-    await fetch(API + '?action=setqr', { method: 'POST', mode: 'no-cors', body: body });
+    await fetch(API + '?action=setqr&key=' + encodeURIComponent(admKeyVal()), { method: 'POST', mode: 'no-cors', body: body });
     await new Promise((r) => setTimeout(r, 1500));
     qrInfo = await api({ action: 'qrinfo' });
     toast('收款码已更新');
