@@ -68,6 +68,65 @@ tr:last-child td{border-bottom:none}
 padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:99}
 .toast.show{opacity:1}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.tabs{width:auto}.wrap{padding:16px 14px 40px}}
+/* ---- 统一后台布局：左侧分组导航 + 右侧内容 ---- */
+.shell{display:flex;gap:18px;max-width:1360px;margin:0 auto;padding:20px 18px 60px;align-items:flex-start}
+.side{flex:0 0 178px;width:178px;position:sticky;top:14px;background:#fff;border-radius:14px;padding:10px 8px 14px;max-height:calc(100vh - 28px);overflow:auto}
+.side .brand{font-size:15px;font-weight:700;padding:6px 10px 8px;color:var(--brand-press)}
+.side .grp{font-size:11px;color:var(--txt3);padding:12px 10px 4px;letter-spacing:.05em}
+.side button{display:block;width:100%;text-align:left;border:none;background:transparent;color:var(--txt2);padding:8px 10px;border-radius:9px;cursor:pointer;font-size:13.5px;line-height:1.35}
+.side button:hover{background:var(--bg2)}
+.side button.on{background:var(--brand-soft);color:var(--brand-press);font-weight:600}
+.side a.old{display:block;padding:8px 10px;border-radius:9px;font-size:12.5px;color:var(--txt3)}
+.side a.old:hover{background:var(--bg2)}
+.main{flex:1;min-width:0}
+@media(max-width:860px){
+  .shell{display:block;padding:12px 12px 40px}
+  .side{position:static;width:auto;max-height:none;display:flex;flex-wrap:wrap;gap:4px;padding:8px;margin-bottom:12px}
+  .side .brand{width:100%;padding:4px 8px}
+  .side .grp{width:100%;padding:8px 8px 2px}
+  .side button{width:auto;display:inline-block;padding:7px 11px}
+  .side a.old{display:inline-block}
+}
+/* ---- 全部订单：筛选 / 汇总 / 分页 ---- */
+.fbar{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.fbar>div{flex:1;min-width:118px}
+.fbar .w-date{flex:0 0 150px}
+.fbar .w-kw{flex:2;min-width:190px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:#fff;color:var(--txt2);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer}
+.chips button:hover{background:var(--bg2)}
+.sumline{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--txt2);margin-bottom:4px}
+.sumline b{color:var(--txt);font-size:15px}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:12px;color:var(--txt2);margin-top:12px;flex-wrap:wrap}
+.pager select{width:auto;height:30px;padding:0 8px}
+/* ---- 取件清单 ---- */
+.grp{background:#fff;border-radius:14px;margin-bottom:12px;overflow:hidden;border:1px solid var(--line)}
+.grpH{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer}
+.grpH .ico{font-size:18px}
+.grpH .nm{flex:1;font-weight:600}
+.grpH .cnt{font-size:12px;color:var(--ok)}
+.grpH .arw{font-size:11px;color:var(--txt3);transition:.2s}
+.grpH.open .arw{transform:rotate(90deg)}
+.grpB{border-top:1px solid var(--line);padding:4px 16px 12px}
+.gi{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.gi:last-child{border-bottom:none}
+.gi .cd{font-family:Menlo,Consolas,monospace;font-size:13px;color:var(--ok);min-width:88px;word-break:break-all}
+.gi .who{flex:1;min-width:0}
+.gi .who b{display:block;font-weight:500;font-size:13px}
+.gi .who small{color:var(--txt3);font-size:11px}
+.gi button{flex:0 0 auto;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--txt);font-size:11.5px;cursor:pointer}
+.gi button.ok{background:var(--ok-bg);color:var(--ok);border-color:#b9dfc9}
+/* ---- 订单详情弹层 ---- */
+.ord-box{background:#fff;border-radius:16px;padding:18px 20px;max-width:min(94vw,780px);max-height:90vh;overflow:auto}
+.ord-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.ord-hd h3{margin:0;font-size:17px}
+.ord-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13px;margin:10px 0 14px}
+.ord-grid .k{color:var(--txt2);font-size:12px;margin-bottom:2px}
+.ord-act{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.ord-act h4{margin:0 0 8px;font-size:12px;color:var(--txt2);font-weight:500}
+.ord-act .line{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.ord-act select{width:auto;min-width:130px;height:32px}
+.ord-act .btn{height:32px;padding:0 14px;font-size:12.5px}
 /* 取件凭证弹层 */
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:999}
 .mask.hide{display:none}
@@ -91,60 +150,85 @@ padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;poi
 </div>
 
 <!-- 主体 -->
-<div id="main" class="wrap hide">
-  <div class="head">
-    <div>
-      <h1>经营管理</h1>
-      <div class="sub" id="rangeLabel">—</div>
-    </div>
-    <div class="bar">
-      <input id="dFrom" type="date">
-      <span style="color:var(--txt3)">—</span>
-      <input id="dTo" type="date">
-      <button class="btn sec" onclick="setRange('day')">今日</button>
-      <button class="btn sec" onclick="setRange('week')">本周</button>
-      <button class="btn sec" onclick="setRange('month')">本月</button>
-      <button class="btn" onclick="loadAll()">刷新</button>
-    </div>
-  </div>
+<div id="main" class="hide">
+ <div class="shell">
+  <aside class="side">
+    <div class="brand">校小鹿 · 经营管理</div>
 
-  <div id="warnBox"></div>
+    <div class="grp">订单</div>
+    <button id="t16" class="on" onclick="tab(16)">全部订单</button>
+    <button id="t17" onclick="tab(17)">取件清单</button>
+    <button id="t5" onclick="tab(5)">按日派单</button>
+    <button id="t7" onclick="tab(7)">异常订单</button>
 
-  <div class="stats" id="stats"></div>
-
-  <div class="tabs">
-    <button id="t1" class="on" onclick="tab(1)">总览分析</button>
+    <div class="grp">经营</div>
+    <button id="t1" onclick="tab(1)">总览分析</button>
     <button id="t2" onclick="tab(2)">配送员</button>
     <button id="t3" onclick="tab(3)">成本记录</button>
     <button id="t4" onclick="tab(4)">结算</button>
-    <button id="t5" onclick="tab(5)">订单指派</button>
-    <button id="t6" onclick="tab(6)">参数</button>
-    <button id="t7" onclick="tab(7)">异常订单</button>
+
+    <div class="grp">用户与增长</div>
+    <button id="t15" onclick="tab(15)">用户</button>
     <button id="t8" onclick="tab(8)">招募审核</button>
-    <button id="t9" onclick="tab(9)">调价</button>
     <button id="t10" onclick="tab(10)">邀请与优惠券</button>
     <button id="t11" onclick="tab(11)">评价</button>
     <button id="t12" onclick="tab(12)">发券 · 公告</button>
     <button id="t13" onclick="tab(13)">消息通知</button>
-    <button id="t14" onclick="tab(14)">浮窗文案</button>
-    <button id="t15" onclick="tab(15)">用户</button>
-  </div>
 
-  <div id="p1"></div>
-  <div id="p2" class="hide"></div>
-  <div id="p3" class="hide"></div>
-  <div id="p4" class="hide"></div>
-  <div id="p5" class="hide"></div>
-  <div id="p6" class="hide"></div>
-  <div id="p7" class="hide"></div>
-  <div id="p8" class="hide"></div>
-  <div id="p9" class="hide"></div>
-  <div id="p10" class="hide"></div>
-  <div id="p11" class="hide"></div>
-  <div id="p12" class="hide"></div>
-  <div id="p13" class="hide"></div>
-  <div id="p14" class="hide"></div>
-  <div id="p15" class="hide"></div>
+    <div class="grp">系统</div>
+    <button id="t6" onclick="tab(6)">参数</button>
+    <button id="t9" onclick="tab(9)">调价</button>
+    <button id="t14" onclick="tab(14)">浮窗文案</button>
+
+    <div class="grp">旧入口</div>
+    <a class="old" href="express.html?admin=1" target="_blank" rel="noopener">旧版快递后台 ↗</a>
+  </aside>
+
+  <div class="main">
+    <div class="head">
+      <div>
+        <h1>经营管理</h1>
+        <div class="sub" id="rangeLabel">—</div>
+      </div>
+      <div class="bar hide" id="globalBar">
+        <input id="dFrom" type="date">
+        <span style="color:var(--txt3)">—</span>
+        <input id="dTo" type="date">
+        <button class="btn sec" onclick="setRange('day')">今日</button>
+        <button class="btn sec" onclick="setRange('week')">本周</button>
+        <button class="btn sec" onclick="setRange('month')">本月</button>
+        <button class="btn" onclick="loadAll()">刷新</button>
+      </div>
+    </div>
+
+    <div id="warnBox" class="hide"></div>
+
+    <div class="stats hide" id="stats"></div>
+
+    <div id="p16"></div>
+    <div id="p17" class="hide"></div>
+    <div id="p1" class="hide"></div>
+    <div id="p2" class="hide"></div>
+    <div id="p3" class="hide"></div>
+    <div id="p4" class="hide"></div>
+    <div id="p5" class="hide"></div>
+    <div id="p6" class="hide"></div>
+    <div id="p7" class="hide"></div>
+    <div id="p8" class="hide"></div>
+    <div id="p9" class="hide"></div>
+    <div id="p10" class="hide"></div>
+    <div id="p11" class="hide"></div>
+    <div id="p12" class="hide"></div>
+    <div id="p13" class="hide"></div>
+    <div id="p14" class="hide"></div>
+    <div id="p15" class="hide"></div>
+  </div>
+ </div>
+</div>
+
+<!-- 订单详情弹层 -->
+<div id="ordMask" class="mask hide" onclick="if(event.target===this)closeOrderModal()">
+  <div class="ord-box" id="ordBox"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -152,7 +236,7 @@ padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;poi
 <script>
 const API = 'https://1517412699-356gtpqv4h.ap-guangzhou.tencentscf.com/api';
 let KEY = localStorage.getItem('biz_key') || '';
-let seq = 0, S = null, RIDERS = [], CFG = null, CUR_TAB = 1, ORD_LIST = [];
+let seq = 0, S = null, RIDERS = [], CFG = null, CUR_TAB = 16, ORD_LIST = [];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g,
@@ -209,12 +293,23 @@ function setRange(mode) {
 function tab(n) {
   CUR_TAB = n;
   /* 上限跟着实际 tab 数走，加新 tab 时只改这一处 */
-  const TAB_MAX = 15;
+  const TAB_MAX = 17;
   for (let i = 1; i <= TAB_MAX; i++) {
     const el = $('t' + i), pe = $('p' + i);
     if (el) el.classList.toggle('on', i === n);
     if (pe) pe.classList.toggle('hide', i !== n);
   }
+  /* 全局日期区间 + 营收卡片只在「经营」四个页面显示，订单页更清爽 */
+  const biz = n >= 1 && n <= 4;
+  if ($('globalBar')) $('globalBar').classList.toggle('hide', !biz);
+  if ($('stats')) $('stats').classList.toggle('hide', !biz);
+  if ($('warnBox')) $('warnBox').classList.toggle('hide', !biz);
+  if (biz && $('rangeLabel')) $('rangeLabel').textContent = ($('dFrom').value || today()) + ' 至 ' + ($('dTo').value || today());
+  if (n === 5 && $('rangeLabel')) $('rangeLabel').textContent = '按日派单';
+  if (n === 7 && $('rangeLabel')) $('rangeLabel').textContent = '异常订单';
+  if (n === 16 && $('rangeLabel')) $('rangeLabel').textContent = '全部订单';
+  if (n === 17 && $('rangeLabel')) $('rangeLabel').textContent = '取件清单';
+
   if (n === 2) loadRiders();
   if (n === 3) loadCosts();
   if (n === 4) loadSettles();
@@ -229,13 +324,15 @@ function tab(n) {
   if (n === 13) loadNotify();
   if (n === 14) loadWelcome();
   if (n === 15) loadUsers();
+  if (n === 16) loadAllOrders();
+  if (n === 17) loadPickList();
 }
 
 async function loadAll() {
   if (!KEY) return;
   const from = $('dFrom').value || today();
   const to = $('dTo').value || from;
-  $('rangeLabel').textContent = from + ' 至 ' + to;
+  if (CUR_TAB >= 1 && CUR_TAB <= 4) $('rangeLabel').textContent = from + ' 至 ' + to;
   try {
     const [s, r] = await Promise.all([
       call('bizStats', { from, to }),
@@ -249,6 +346,8 @@ async function loadAll() {
     if (CUR_TAB === 4) loadSettles();
     if (CUR_TAB === 5) loadOrders(to);
     if (CUR_TAB === 6) renderCfg();
+    if (CUR_TAB === 16) loadAllOrders();
+    if (CUR_TAB === 17) loadPickList();
   } catch (e) { toast(e.message); }
 }
 
@@ -638,28 +737,366 @@ async function refundOrder(no) {
   const d = await call('wxrefund', { no, reason: reason || '' });
   if (!d.ok) return toast('退款失败：' + (d.msg || '未知错误'));
   toast('已退款 ' + money(d.amount) + '（' + (d.refundStatus || '处理中') + '）');
-  loadOrders($('oDate') ? ($('oDate').value || today()) : today());
-  loadAll();
+  if (CUR_TAB === 16) {
+    await reloadOrdersKeepModal(no);
+    loadAll();
+  } else {
+    await loadAll();
+    if (CUR_TAB === 7) loadIssues();
+  }
 }
 async function assign(no, rid) {
   const d = await call('bizAssign', { no, rid });
   if (!d.ok && d.needPay && rid) {
     /* 未付款的单：默认不进派单池，线下已收现金才强制派 */
     if (!confirm('这单还没付款。\n\n确定线下已收到钱、要强制派单吗？')) {
-      loadOrders($('dTo').value || today());
+      loadOrders($('oDate') ? ($('oDate').value || today()) : ($('dTo').value || today()));
       return;
     }
     const f = await call('bizAssign', { no, rid, force: 1 });
     if (!f.ok) return toast(f.msg);
     toast('已强制指派给 ' + f.rider + '（未付款）');
-    loadOrders($('dTo').value || today());
     loadAll();
     return;
   }
   if (!d.ok) return toast(d.msg);
   toast(rid ? '已指派给 ' + d.rider : '已取消指派');
-  loadOrders($('dTo').value || today());
   loadAll();
+  if (CUR_TAB === 5 && $('oDate')) loadOrders($('oDate').value || today());
+}
+
+/* ==================== 全部订单（跨日期统一查询 + 详情操作） ==================== */
+const ORD_Q = { from: '', to: '', status: '', pay: '', rid: '', kw: '', page: 1, pageSize: 50 };
+let ORD_DATA = null, ORD_MAP = {};
+
+function ordOpts(list, cur) {
+  return list.map(([v, t]) =>
+    '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
+}
+function ordPayText(st) {
+  return ({ 0: '待支付', 1: '付款待确认', 2: '已支付', 3: '支付异常', 4: '已退款' })[st] || '待支付';
+}
+function ordPayCls(st) {
+  return st === 2 ? 't-ok' : (st === 4 ? 't-off' : (st === 3 ? 't-err' : 't-wait'));
+}
+function ordStCls(st) {
+  return st === 4 ? 't-ok' : (st === 5 ? 't-off' : (st === 0 ? 't-wait' : 't-doing'));
+}
+function refreshOrderViews() {
+  if (CUR_TAB === 16) loadAllOrders();
+  else if (CUR_TAB === 17) loadPickList();
+  else if (CUR_TAB === 5) loadOrders($('oDate') ? ($('oDate').value || today()) : ($('dTo').value || today()));
+  else if (CUR_TAB === 7) loadIssues();
+}
+
+function aoApply() {
+  ORD_Q.from = $('aoFrom').value;
+  ORD_Q.to = $('aoTo').value;
+  ORD_Q.status = $('aoStatus').value;
+  ORD_Q.pay = $('aoPay').value;
+  ORD_Q.rid = $('aoRid').value;
+  ORD_Q.kw = $('aoKw').value.trim();
+  ORD_Q.page = 1;
+  loadAllOrders();
+}
+function aoReset() {
+  ORD_Q.from = ''; ORD_Q.to = ''; ORD_Q.status = ''; ORD_Q.pay = ''; ORD_Q.rid = ''; ORD_Q.kw = ''; ORD_Q.page = 1;
+  loadAllOrders();
+}
+function aoPage(p) { if (p < 1) return; ORD_Q.page = p; loadAllOrders(); }
+function aoQuick(kind) {
+  const d = new Date(Date.now() + 8 * 3600e3);
+  const p = (n) => String(n).padStart(2, '0');
+  const fmt = (x) => x.getUTCFullYear() + '-' + p(x.getUTCMonth() + 1) + '-' + p(x.getUTCDate());
+  const to = fmt(d);
+  let from = '';
+  if (kind === 'today') from = to;
+  if (kind === 'week') { const x = new Date(d); x.setUTCDate(x.getUTCDate() - 6); from = fmt(x); }
+  if (kind === 'month') from = d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-01';
+  ORD_Q.from = from;
+  ORD_Q.to = kind === 'all' ? '' : to;
+  ORD_Q.page = 1;
+  loadAllOrders();
+}
+function aoPageSize(v) { ORD_Q.pageSize = Number(v) || 50; ORD_Q.page = 1; loadAllOrders(); }
+
+async function loadAllOrders() {
+  if (!$('p16')) return;
+  try {
+    if (!RIDERS.length) {
+      const r = await call('bizRiders');
+      RIDERS = r.list || [];
+    }
+    const d = await call('bizOrders', {
+      scope: 'all', from: ORD_Q.from, to: ORD_Q.to,
+      status: ORD_Q.status, pay: ORD_Q.pay, rid: ORD_Q.rid, kw: ORD_Q.kw,
+      page: ORD_Q.page, pageSize: ORD_Q.pageSize,
+    });
+    if (!d.ok) {
+      $('p16').innerHTML = '<div class="card"><div class="empty">加载失败：' + esc(d.msg || '未知错误') + '</div></div>';
+      return;
+    }
+    ORD_DATA = d;
+    ORD_LIST = d.list || [];
+    ORD_MAP = {};
+    ORD_LIST.forEach((o) => { ORD_MAP[o.no] = o; });
+    renderAllOrders();
+  } catch (e) {
+    $('p16').innerHTML = '<div class="card"><div class="empty">加载失败：' + esc(e.message) + '</div></div>';
+  }
+}
+
+function renderAllOrders() {
+  const d = ORD_DATA, s = d.summary || {};
+  if (CUR_TAB === 16 && $('rangeLabel')) $('rangeLabel').textContent = '全部订单 · 共 ' + d.total + ' 单';
+
+  const riderSel = [['', '全部配送员'], ['_none', '未指派']].concat(
+    RIDERS.map((r) => [r.rid, r.name + (r.on ? '' : '（停用）')]));
+  const stSel = [['', '全部状态'], ['0', '待接单'], ['1', '已接单'], ['2', '取件中'], ['3', '配送中'], ['4', '已送达'], ['5', '已取消']];
+  const paySel = [['', '全部支付'], ['0', '待支付'], ['1', '付款待确认'], ['2', '已支付'], ['3', '支付异常'], ['4', '已退款']];
+  const sizeSel = [20, 50, 100, 200].map((n) =>
+    '<option value="' + n + '"' + (n === d.pageSize ? ' selected' : '') + '>' + n + ' 条/页</option>').join('');
+
+  const rows = (d.list || []).map((o) => {
+    const pst = (o.pay && o.pay.st) || 0;
+    const badges = [];
+    if (o.hold) badges.push('<span class="tag t-wait">未付款挂起</span>');
+    if (o.issue) badges.push('<span class="tag t-err">异常</span>');
+    if (o.hasCoupon) badges.push('<span class="tag t-off">券 -' + money(o.couponYuan) + '</span>');
+    if (o.rush) badges.push('<span class="tag t-doing">' + esc(o.rushText || '加急') + '</span>');
+    const acts =
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        '<button class="btn sm sec" onclick="openOrder(\'' + esc(o.no) + '\')">详情</button>' +
+        (pst === 2 ? '<button class="btn sm sec" onclick="refundOrder(\'' + esc(o.no) + '\')">退款</button>' : '') +
+        ((o.imgs && o.imgs.length) ? '<button class="btn sm sec" onclick="showPick(\'' + esc(o.no) + '\')">凭证 ' + o.imgs.length + '</button>' : '') +
+      '</div>';
+    return '<tr>' +
+      '<td class="mono">' + esc(o.tText) + '</td>' +
+      '<td><b>' + esc(o.no) + '</b>' + (badges.length ? '<div style="margin-top:3px">' + badges.join(' ') + '</div>' : '') + '</td>' +
+      '<td>' + esc(o.name) + '<div class="mono">' + esc(o.phone) + '</div></td>' +
+      '<td>' + esc(o.addr) + '<div><span class="tag t-off">' + esc(o.area || '-') + '</span></div></td>' +
+      '<td>' + money(o.total) + '<div class="mono">' + o.totalQty + ' 件</div></td>' +
+      '<td><span class="tag ' + ordStCls(o.status) + '">' + esc(o.statusText) + '</span></td>' +
+      '<td><span class="tag ' + ordPayCls(pst) + '">' + ordPayText(pst) + '</span></td>' +
+      '<td>' + (o.rider ? esc(o.rider) : '<span style="color:var(--txt3)">未指派</span>') + '</td>' +
+      '<td>' + acts + '</td>' +
+    '</tr>';
+  }).join('');
+
+  $('p16').innerHTML =
+    '<div class="card">' +
+      '<h3>订单查询 · 全部时间</h3>' +
+      '<div class="fbar">' +
+        '<div class="w-date"><label>开始日期</label><input id="aoFrom" type="date" value="' + esc(ORD_Q.from) + '"></div>' +
+        '<div class="w-date"><label>结束日期</label><input id="aoTo" type="date" value="' + esc(ORD_Q.to) + '"></div>' +
+        '<div><label>订单状态</label><select id="aoStatus">' + ordOpts(stSel, ORD_Q.status) + '</select></div>' +
+        '<div><label>支付状态</label><select id="aoPay">' + ordOpts(paySel, ORD_Q.pay) + '</select></div>' +
+        '<div><label>配送员</label><select id="aoRid">' + ordOpts(riderSel, ORD_Q.rid) + '</select></div>' +
+        '<div class="w-kw"><label>关键词</label><input id="aoKw" placeholder="订单号 / 姓名 / 电话 / 地址" value="' + esc(ORD_Q.kw) + '"></div>' +
+        '<div style="flex:0 0 auto;display:flex;gap:8px"><button class="btn" onclick="aoApply()">查询</button><button class="btn sec" onclick="aoReset()">重置</button></div>' +
+      '</div>' +
+      '<div class="chips">' +
+        '<button onclick="aoQuick(\'all\')">全部时间</button>' +
+        '<button onclick="aoQuick(\'today\')">今天</button>' +
+        '<button onclick="aoQuick(\'week\')">近 7 天</button>' +
+        '<button onclick="aoQuick(\'month\')">本月</button>' +
+      '</div>' +
+      '<div class="sumline">' +
+        '<span>共 <b>' + d.total + '</b> 单</span>' +
+        '<span>金额 <b>' + money(s.sum || 0) + '</b></span>' +
+        '<span>待接单 <b>' + (s.pending || 0) + '</b></span>' +
+        '<span>已送达 <b>' + (s.done || 0) + '</b></span>' +
+        '<span>未支付 <b>' + (s.unpaid || 0) + '</b></span>' +
+        '<span>待核对收款 <b>' + (s.toConfirm || 0) + '</b></span>' +
+        (s.issues ? '<span>异常 <b>' + s.issues + '</b></span>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="card">' +
+      (rows
+        ? '<div style="overflow-x:auto"><table><thead><tr><th>下单时间</th><th>订单</th><th>收件人</th><th>地址</th><th>金额</th><th>状态</th><th>支付</th><th>配送员</th><th>操作</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        : '<div class="empty">没有符合条件的订单</div>') +
+      '<div class="pager">' +
+        '<span>第 ' + d.page + ' / ' + d.pages + ' 页 · 共 ' + d.total + ' 条</span>' +
+        '<button class="btn sec sm" onclick="aoPage(' + (d.page - 1) + ')"' + (d.page <= 1 ? ' disabled' : '') + '>上一页</button>' +
+        '<button class="btn sec sm" onclick="aoPage(' + (d.page + 1) + ')"' + (d.page >= d.pages ? ' disabled' : '') + '>下一页</button>' +
+        '<select onchange="aoPageSize(this.value)">' + sizeSel + '</select>' +
+      '</div>' +
+    '</div>';
+}
+
+/* ---- 订单详情弹层 ---- */
+function closeOrderModal() {
+  const m = $('ordMask');
+  if (m) m.classList.add('hide');
+}
+function openOrder(no) {
+  const o = ORD_MAP[no];
+  if (!o) return;
+  const pst = (o.pay && o.pay.st) || 0;
+  const kv = (k, v) => '<div><div class="k">' + k + '</div><div>' + v + '</div></div>';
+  const items = (o.items || []).map((it) => {
+    const specText = Number(it.spec) === 2 ? '大件' : (Number(it.spec) === 1 ? '中件' : '小件');
+    return '<tr><td>' + esc(it.station) + '</td><td class="mono">' + esc(it.code || '-') + '</td>' +
+      '<td>' + specText + '</td><td>' + it.qty + '</td><td>' + money(it.amount) + '</td>' +
+      '<td>' + (it.picked ? '<span class="tag t-ok">已取</span>' : '<span class="tag t-wait">未取</span>') + '</td></tr>';
+  }).join('');
+
+  const stBtns = [['0', '待接单'], ['1', '已接单'], ['2', '取件中'], ['3', '配送中'], ['4', '已送达'], ['5', '已取消']]
+    .map(([v, t]) => '<button class="btn sm ' + (String(o.status) === v ? '' : 'sec') + '"' +
+      (String(o.status) === v ? ' disabled' : ' onclick="ordSetStatus(\'' + esc(o.no) + '\',' + v + ')"') + '>' + t + '</button>').join('');
+
+  const payBtns =
+    (pst !== 2 ? '<button class="btn sm" onclick="ordSetPay(\'' + esc(o.no) + '\',2)">确认收款</button>' : '') +
+    (pst !== 3 ? '<button class="btn sm sec" onclick="ordSetPay(\'' + esc(o.no) + '\',3)">付款异常</button>' : '') +
+    (pst === 2 ? '<button class="btn sm sec" onclick="refundOrder(\'' + esc(o.no) + '\')">原路退款</button>' : '') +
+    (pst === 2 ? '<button class="btn sm sec" onclick="ordSetPay(\'' + esc(o.no) + '\',4)">标记已退款</button>' : '');
+
+  const riderSel = RIDERS.filter((r) => r.on).map((r) =>
+    '<option value="' + esc(r.rid) + '"' + (r.rid === o.rid ? ' selected' : '') + '>' + esc(r.name) + '</option>').join('');
+
+  $('ordBox').innerHTML =
+    '<div class="ord-hd">' +
+      '<div><h3>' + esc(o.no) + '</h3><div class="mono">' + esc(o.tText) + '</div></div>' +
+      '<button class="btn sec sm" onclick="closeOrderModal()">关闭</button>' +
+    '</div>' +
+    '<div class="ord-grid">' +
+      kv('订单状态', '<span class="tag ' + ordStCls(o.status) + '">' + esc(o.statusText) + '</span>' +
+        (o.hold ? ' <span class="tag t-wait">未付款挂起</span>' : '')) +
+      kv('支付状态', '<span class="tag ' + ordPayCls(pst) + '">' + ordPayText(pst) + '</span>' +
+        (o.pay && o.pay.method ? ' · ' + esc(o.pay.method) : '') +
+        (o.pay && o.pay.atText ? '<div class="mono">' + esc(o.pay.atText) + '</div>' : '')) +
+      kv('收件人', esc(o.name) + ' · ' + esc(o.phone)) +
+      kv('配送员', o.rider ? esc(o.rider) : '<span style="color:var(--txt3)">未指派</span>') +
+      kv('地址', esc(o.addr) + ' <span class="tag t-off">' + esc(o.area || '-') + '</span>') +
+      kv('金额', '<b>' + money(o.total) + '</b> · ' + o.totalQty + ' 件' +
+        (o.hasCoupon ? ' · 券 -' + money(o.couponYuan) : '') +
+        (o.rush ? ' · ' + esc(o.rushText) : '')) +
+      (o.note ? kv('备注', esc(o.note)) : '') +
+      (o.issue ? kv('异常上报', '<span class="tag t-err">' + esc(o.issue.note || '') + '</span>') : '') +
+    '</div>' +
+    (items ? '<div class="card" style="padding:0;margin-bottom:0"><table><thead><tr><th>快递站</th><th>取件码</th><th>规格</th><th>数量</th><th>金额</th><th>取件</th></tr></thead><tbody>' + items + '</tbody></table></div>' : '') +
+    '<div class="ord-act">' +
+      '<h4>改状态（会同步通知用户 / 骑手）</h4>' +
+      '<div class="line">' + stBtns + '</div>' +
+      '<h4>指派配送员</h4>' +
+      '<div class="line">' +
+        '<select id="ordRid"><option value="">— 选择配送员 —</option>' + riderSel + '</select>' +
+        '<button class="btn sm" onclick="ordAssign(\'' + esc(o.no) + '\', $(\'ordRid\').value)">确定指派</button>' +
+        '<button class="btn sm sec" onclick="ordAssign(\'' + esc(o.no) + '\', \'\')">取消指派</button>' +
+      '</div>' +
+      '<h4>收款 / 退款</h4>' +
+      '<div class="line">' + payBtns +
+        ((o.imgs && o.imgs.length) ? '<button class="btn sm sec" onclick="showPick(\'' + esc(o.no) + '\')">取件凭证 ' + o.imgs.length + '</button>' : '') +
+        (o.pay && o.pay.shot ? '<a class="btn sm sec" style="display:inline-flex;align-items:center" href="' + API + '?action=shot&no=' + encodeURIComponent(o.no) + '" target="_blank" rel="noopener">付款截图</a>' : '') +
+      '</div>' +
+    '</div>';
+
+  $('ordMask').classList.remove('hide');
+}
+
+async function reloadOrdersKeepModal(no) {
+  await loadAllOrders();
+  if (ORD_MAP[no]) openOrder(no); else closeOrderModal();
+}
+
+async function ordSetStatus(no, st) {
+  if (st === 5 && !confirm('确认取消订单 ' + no + ' ？')) return;
+  const d = await call('xstatus', { no, status: st });
+  if (!d.ok) return toast(d.msg || '操作失败');
+  toast('状态已改为「' + (d.statusText || st) + '」');
+  await reloadOrdersKeepModal(no);
+}
+
+async function ordSetPay(no, st) {
+  const names = { 2: '确认收款', 3: '付款异常', 4: '标记已退款' };
+  if (!confirm('确定把订单 ' + no + ' 标记为「' + names[st] + '」？')) return;
+  const d = await call('xpayadmin', { no, st });
+  if (!d.ok) return toast(d.msg || '操作失败');
+  toast('支付状态：' + (d.stText || names[st]));
+  await reloadOrdersKeepModal(no);
+}
+
+async function ordAssign(no, rid) {
+  let d = await call('bizAssign', { no, rid });
+  if (!d.ok && d.needPay && rid) {
+    if (!confirm('这单还没付款。\n\n确定线下已收到钱、要强制派单吗？')) return;
+    d = await call('bizAssign', { no, rid, force: 1 });
+  }
+  if (!d.ok) return toast(d.msg || '操作失败');
+  toast(rid ? '已指派给 ' + d.rider : '已取消指派');
+  await reloadOrdersKeepModal(no);
+}
+
+/* ==================== 取件清单（跨日期，按快递站分组） ==================== */
+let PICK_DATA = null, PICK_OPEN = {};
+const PICK_ICON = {
+  '妈妈驿站': '🏪', '江湾校园通快递柜': '📮', '喵柜（校园通11号柜）': '🐱',
+  '邻里驿站': '🏠', '南门邮政综合服务中心': '🏤', '顺丰驿站': '🚚', '京东快递': '📦',
+};
+
+async function loadPickList() {
+  if (!$('p17')) return;
+  try {
+    const d = await call('xadmin', { scope: 'all' });
+    if (!d.ok) {
+      $('p17').innerHTML = '<div class="card"><div class="empty">加载失败：' + esc(d.msg || '未知错误') + '</div></div>';
+      return;
+    }
+    PICK_DATA = d;
+    renderPickList();
+  } catch (e) {
+    $('p17').innerHTML = '<div class="card"><div class="empty">加载失败：' + esc(e.message) + '</div></div>';
+  }
+}
+
+function togglePickGroup(name) {
+  PICK_OPEN[name] = PICK_OPEN[name] === false ? true : false;
+  renderPickList();
+}
+
+async function markPicked(no, iid, picked) {
+  const d = await call('xpick', { no, iid, picked });
+  if (!d.ok) return toast(d.msg || '操作失败');
+  toast(picked ? '已标记取到' : '已撤销取件');
+  if (picked && d.allPicked) toast('该订单所有快递已取齐');
+  loadPickList();
+}
+
+function renderPickList() {
+  const d = PICK_DATA, s = d.stats || {};
+  if (CUR_TAB === 17 && $('rangeLabel')) $('rangeLabel').textContent = '取件清单 · 待取 ' + (s.pendingItems || 0) + ' 件';
+  const groups = (d.groups || []).filter((g) => g.items.length);
+
+  const body = groups.length ? groups.map((g) => {
+    const open = PICK_OPEN[g.station] !== false;
+    const rows = g.items.map((it) =>
+      '<div class="gi">' +
+        '<div class="cd">' + esc(it.code) + '</div>' +
+        '<div class="who"><b>' + esc(it.name) + (it.big ? ' <span class="tag t-warn">大件</span>' : '') + '</b>' +
+        '<small>' + esc(it.tText || '') + ' · ' + esc(it.no) + ' · ' + it.qty + ' 件' +
+        (it.addr ? ' · ' + esc(it.addr) : '') + '</small></div>' +
+        '<button onclick="markPicked(\'' + esc(it.no) + '\',\'' + esc(it.iid) + '\',1)">标记已取</button>' +
+      '</div>').join('');
+    const nameArg = esc(g.station).replace(/'/g, '\\\'');
+    return '<div class="grp"><div class="grpH' + (open ? ' open' : '') + '" onclick="togglePickGroup(\'' + nameArg + '\')">' +
+      '<span class="ico">' + (PICK_ICON[g.station] || '📦') + '</span>' +
+      '<span class="nm">' + esc(g.station) + '</span>' +
+      '<span class="cnt">' + g.qty + ' 件 / ' + g.count + ' 条</span>' +
+      '<span class="arw">▶</span></div>' +
+      (open ? '<div class="grpB">' + rows + '</div>' : '') + '</div>';
+  }).join('') : '<div class="card"><div class="empty">目前没有待取快递</div></div>';
+
+  $('p17').innerHTML =
+    '<div class="card">' +
+      '<h3>取件清单 · 跨日期未取</h3>' +
+      '<div class="sumline">' +
+        '<span>待取快递 <b>' + (s.pendingItems || 0) + '</b> 件</span>' +
+        '<span>待接单 <b>' + (s.pending || 0) + '</b></span>' +
+        '<span>进行中 <b>' + (s.running || 0) + '</b></span>' +
+        '<span>今日新单 <b>' + (s.todayCount || 0) + '</b></span>' +
+      '</div>' +
+      '<div class="hint">把所有还没取到的快递条目按快递站汇总，取到一件勾一件；点分组标题可折叠。</div>' +
+    '</div>' + body;
 }
 
 /* ---------------- 调价（对外单价：小件 / 中件 / 大件）---------------- */
